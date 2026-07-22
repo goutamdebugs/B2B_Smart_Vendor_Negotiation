@@ -1,0 +1,2438 @@
+{
+	"openapi": "3.0.0",
+	"components": {
+		"examples": {},
+		"headers": {},
+		"parameters": {},
+		"requestBodies": {},
+		"responses": {},
+		"schemas": {
+			"CategoryResponseDto": {
+				"properties": {
+					"id": {
+						"type": "number",
+						"format": "double"
+					},
+					"name": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"name"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"VendorResponseDto": {
+				"properties": {
+					"id": {
+						"type": "number",
+						"format": "double"
+					},
+					"companyName": {
+						"type": "string"
+					},
+					"contactPerson": {
+						"type": "string"
+					},
+					"email": {
+						"type": "string"
+					},
+					"phone": {
+						"type": "string"
+					},
+					"address": {
+						"type": "string"
+					},
+					"isActive": {
+						"type": "boolean"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"categories": {
+						"items": {
+							"$ref": "#/components/schemas/CategoryResponseDto"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"id",
+					"companyName",
+					"contactPerson",
+					"email",
+					"isActive",
+					"createdAt"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"UpdateVendorCategoriesDto": {
+				"properties": {
+					"categoryIds": {
+						"items": {
+							"type": "number",
+							"format": "double"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"categoryIds"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"BuyerResponseDto": {
+				"properties": {
+					"id": {
+						"type": "number",
+						"format": "double"
+					},
+					"companyId": {
+						"type": "number",
+						"format": "double"
+					},
+					"firstName": {
+						"type": "string"
+					},
+					"lastName": {
+						"type": "string"
+					},
+					"email": {
+						"type": "string"
+					},
+					"isActive": {
+						"type": "boolean"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					}
+				},
+				"required": [
+					"id",
+					"companyId",
+					"firstName",
+					"lastName",
+					"email",
+					"isActive",
+					"createdAt"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"PurchaseRequestResponseDto": {
+				"properties": {
+					"id": {
+						"type": "number",
+						"format": "double"
+					},
+					"buyerId": {
+						"type": "number",
+						"format": "double"
+					},
+					"title": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string"
+					},
+					"quantity": {
+						"type": "number",
+						"format": "double"
+					},
+					"unit": {
+						"type": "string"
+					},
+					"requiredByDate": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"status": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"updatedAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"buyer": {
+						"$ref": "#/components/schemas/BuyerResponseDto"
+					},
+					"categories": {
+						"items": {
+							"$ref": "#/components/schemas/CategoryResponseDto"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"id",
+					"buyerId",
+					"title",
+					"quantity",
+					"unit",
+					"requiredByDate",
+					"status",
+					"createdAt",
+					"updatedAt"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"QuoteResponseDto": {
+				"properties": {
+					"id": {
+						"type": "number",
+						"format": "double"
+					},
+					"purchaseRequestId": {
+						"type": "number",
+						"format": "double"
+					},
+					"vendorId": {
+						"type": "number",
+						"format": "double"
+					},
+					"price": {
+						"type": "number",
+						"format": "double"
+					},
+					"deliveryTerms": {
+						"type": "string"
+					},
+					"remarks": {
+						"type": "string"
+					},
+					"status": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"vendor": {
+						"$ref": "#/components/schemas/VendorResponseDto"
+					},
+					"purchaseRequest": {
+						"$ref": "#/components/schemas/PurchaseRequestResponseDto"
+					}
+				},
+				"required": [
+					"id",
+					"purchaseRequestId",
+					"vendorId",
+					"price",
+					"status",
+					"createdAt"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto_QuoteResponseDto-or-null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/QuoteResponseDto"
+							}
+						],
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"CreateQuoteDto": {
+				"properties": {
+					"purchaseRequestId": {
+						"type": "number",
+						"format": "double"
+					},
+					"price": {
+						"type": "number",
+						"format": "double"
+					},
+					"deliveryTerms": {
+						"type": "string"
+					},
+					"remarks": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"purchaseRequestId",
+					"price"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto_QuoteResponseDto-Array-or-null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"items": {
+							"$ref": "#/components/schemas/QuoteResponseDto"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"SelectQuoteDto": {
+				"properties": {
+					"quoteId": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"quoteId"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto_PurchaseRequestResponseDto-or-null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/PurchaseRequestResponseDto"
+							}
+						],
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"CreatePurchaseRequestDto": {
+				"properties": {
+					"title": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string"
+					},
+					"quantity": {
+						"type": "number",
+						"format": "double"
+					},
+					"unit": {
+						"type": "string"
+					},
+					"requiredByDate": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"categoryIds": {
+						"items": {
+							"type": "number",
+							"format": "double"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"title",
+					"quantity",
+					"unit",
+					"requiredByDate",
+					"categoryIds"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto_PurchaseRequestResponseDto-Array-or-null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"items": {
+							"$ref": "#/components/schemas/PurchaseRequestResponseDto"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"OrderResponseDto": {
+				"properties": {
+					"id": {
+						"type": "number",
+						"format": "double"
+					},
+					"quoteId": {
+						"type": "number",
+						"format": "double"
+					},
+					"buyerId": {
+						"type": "number",
+						"format": "double"
+					},
+					"vendorId": {
+						"type": "number",
+						"format": "double"
+					},
+					"orderNumber": {
+						"type": "string"
+					},
+					"totalAmount": {
+						"type": "number",
+						"format": "double"
+					},
+					"status": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"quote": {
+						"$ref": "#/components/schemas/QuoteResponseDto"
+					}
+				},
+				"required": [
+					"id",
+					"quoteId",
+					"buyerId",
+					"vendorId",
+					"orderNumber",
+					"totalAmount",
+					"status",
+					"createdAt"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto_OrderResponseDto-or-null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/OrderResponseDto"
+							}
+						],
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"NotificationResponseDto": {
+				"properties": {
+					"id": {
+						"type": "number",
+						"format": "double"
+					},
+					"recipientType": {
+						"type": "string"
+					},
+					"recipientId": {
+						"type": "number",
+						"format": "double"
+					},
+					"purchaseRequestId": {
+						"type": "number",
+						"format": "double"
+					},
+					"message": {
+						"type": "string"
+					},
+					"isRead": {
+						"type": "boolean"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					}
+				},
+				"required": [
+					"id",
+					"recipientType",
+					"recipientId",
+					"message",
+					"isRead",
+					"createdAt"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto_NotificationResponseDto-Array-or-null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"items": {
+							"$ref": "#/components/schemas/NotificationResponseDto"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto_null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"anyOf": [],
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"NegotiationRoomResponseDto": {
+				"properties": {
+					"id": {
+						"type": "number",
+						"format": "double"
+					},
+					"quoteId": {
+						"type": "number",
+						"format": "double"
+					},
+					"buyerId": {
+						"type": "number",
+						"format": "double"
+					},
+					"vendorId": {
+						"type": "number",
+						"format": "double"
+					},
+					"status": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"quote": {
+						"$ref": "#/components/schemas/QuoteResponseDto"
+					},
+					"buyer": {
+						"$ref": "#/components/schemas/BuyerResponseDto"
+					},
+					"vendor": {
+						"$ref": "#/components/schemas/VendorResponseDto"
+					}
+				},
+				"required": [
+					"id",
+					"quoteId",
+					"buyerId",
+					"vendorId",
+					"status",
+					"createdAt"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto_NegotiationRoomResponseDto-or-null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/NegotiationRoomResponseDto"
+							}
+						],
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"MessageResponseDto": {
+				"properties": {
+					"id": {
+						"type": "number",
+						"format": "double"
+					},
+					"negotiationRoomId": {
+						"type": "number",
+						"format": "double"
+					},
+					"senderType": {
+						"type": "string"
+					},
+					"senderId": {
+						"type": "number",
+						"format": "double"
+					},
+					"message": {
+						"type": "string"
+					},
+					"readAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					}
+				},
+				"required": [
+					"id",
+					"negotiationRoomId",
+					"senderType",
+					"senderId",
+					"message",
+					"createdAt"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto_MessageResponseDto-or-null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/MessageResponseDto"
+							}
+						],
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"SendMessageDto": {
+				"properties": {
+					"negotiationRoomId": {
+						"type": "number",
+						"format": "double"
+					},
+					"message": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"negotiationRoomId",
+					"message"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto_MessageResponseDto-Array-or-null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"items": {
+							"$ref": "#/components/schemas/MessageResponseDto"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"DocumentResponseDto": {
+				"properties": {
+					"id": {
+						"type": "number",
+						"format": "double"
+					},
+					"quoteId": {
+						"type": "number",
+						"format": "double"
+					},
+					"fileName": {
+						"type": "string"
+					},
+					"filePath": {
+						"type": "string"
+					},
+					"uploadedByType": {
+						"type": "string"
+					},
+					"uploadedById": {
+						"type": "number",
+						"format": "double"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					}
+				},
+				"required": [
+					"id",
+					"quoteId",
+					"fileName",
+					"filePath",
+					"uploadedByType",
+					"uploadedById",
+					"createdAt"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto_DocumentResponseDto-or-null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/DocumentResponseDto"
+							}
+						],
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto_DocumentResponseDto-Array-or-null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"items": {
+							"$ref": "#/components/schemas/DocumentResponseDto"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"CompanyResponseDto": {
+				"properties": {
+					"id": {
+						"type": "number",
+						"format": "double"
+					},
+					"name": {
+						"type": "string"
+					},
+					"address": {
+						"type": "string"
+					},
+					"contactEmail": {
+						"type": "string"
+					},
+					"phone": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"createdAt"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto_CompanyResponseDto-Array-or-null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"items": {
+							"$ref": "#/components/schemas/CompanyResponseDto"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto_CompanyResponseDto-or-null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/CompanyResponseDto"
+							}
+						],
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto_CategoryResponseDto-Array-or-null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"items": {
+							"$ref": "#/components/schemas/CategoryResponseDto"
+						},
+						"type": "array",
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto_CategoryResponseDto-or-null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/CategoryResponseDto"
+							}
+						],
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto_BuyerResponseDto-or-null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/BuyerResponseDto"
+							}
+						],
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"TokenResponseDto": {
+				"properties": {
+					"accessToken": {
+						"type": "string"
+					},
+					"refreshToken": {
+						"type": "string"
+					},
+					"expiresIn": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"accessToken",
+					"refreshToken",
+					"expiresIn"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"BuyerLoginRequestDto": {
+				"properties": {
+					"email": {
+						"type": "string"
+					},
+					"password": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"email",
+					"password"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"VendorLoginRequestDto": {
+				"properties": {
+					"email": {
+						"type": "string"
+					},
+					"password": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"email",
+					"password"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"RefreshTokenRequestDto": {
+				"properties": {
+					"refreshToken": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"refreshToken"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"LogoutRequestDto": {
+				"properties": {
+					"refreshToken": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"refreshToken"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"RegisterBuyerRequestDto": {
+				"properties": {
+					"firstName": {
+						"type": "string"
+					},
+					"lastName": {
+						"type": "string"
+					},
+					"email": {
+						"type": "string"
+					},
+					"password": {
+						"type": "string"
+					},
+					"companyId": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"firstName",
+					"lastName",
+					"email",
+					"password",
+					"companyId"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"RegisterVendorRequestDto": {
+				"properties": {
+					"companyName": {
+						"type": "string"
+					},
+					"contactPerson": {
+						"type": "string"
+					},
+					"email": {
+						"type": "string"
+					},
+					"password": {
+						"type": "string"
+					},
+					"phone": {
+						"type": "string"
+					},
+					"address": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"companyName",
+					"contactPerson",
+					"email",
+					"password"
+				],
+				"type": "object",
+				"additionalProperties": false
+			}
+		},
+		"securitySchemes": {
+			"jwt": {
+				"type": "http",
+				"scheme": "bearer",
+				"bearerFormat": "JWT"
+			}
+		}
+	},
+	"info": {
+		"title": "backend",
+		"version": "1.0.0",
+		"license": {
+			"name": "ISC"
+		},
+		"contact": {}
+	},
+	"paths": {
+		"/vendor/profile": {
+			"get": {
+				"operationId": "GetProfile",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/VendorResponseDto"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get vendor profile",
+				"tags": [
+					"Vendor"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": []
+			}
+		},
+		"/vendor/categories": {
+			"put": {
+				"operationId": "UpdateCategories",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/VendorResponseDto"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Vendor"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/UpdateVendorCategoriesDto"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/quotes": {
+			"post": {
+				"operationId": "SubmitQuote",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_QuoteResponseDto-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Submit a quote (vendor)",
+				"tags": [
+					"Quote"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CreateQuoteDto"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/quotes/purchase-request/{purchaseRequestId}": {
+			"get": {
+				"operationId": "GetQuotesForPR",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_QuoteResponseDto-Array-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get all quotes for a purchase request",
+				"tags": [
+					"Quote"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "purchaseRequestId",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			}
+		},
+		"/quotes/select": {
+			"post": {
+				"operationId": "SelectQuote",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_QuoteResponseDto-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Select a quote (buyer)",
+				"tags": [
+					"Quote"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/SelectQuoteDto"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/quotes/{quoteId}/approve": {
+			"post": {
+				"operationId": "ApproveQuote",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_QuoteResponseDto-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Approve a quote (buyer)",
+				"tags": [
+					"Quote"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "quoteId",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			}
+		},
+		"/quotes/my-quotes": {
+			"get": {
+				"operationId": "GetMyQuotes",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_QuoteResponseDto-Array-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Quote"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": []
+			}
+		},
+		"/purchase-requests": {
+			"post": {
+				"operationId": "Create",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_PurchaseRequestResponseDto-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Create a new purchase request",
+				"tags": [
+					"PurchaseRequest"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CreatePurchaseRequestDto"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/purchase-requests/{id}": {
+			"get": {
+				"operationId": "GetById",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_PurchaseRequestResponseDto-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get purchase request by ID",
+				"tags": [
+					"PurchaseRequest"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			}
+		},
+		"/purchase-requests/my": {
+			"get": {
+				"operationId": "GetMyRequests",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_PurchaseRequestResponseDto-Array-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get all purchase requests for logged-in buyer",
+				"tags": [
+					"PurchaseRequest"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": []
+			}
+		},
+		"/purchase-requests/open": {
+			"get": {
+				"operationId": "GetAllOpenRequests",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_PurchaseRequestResponseDto-Array-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"PurchaseRequest"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": []
+			}
+		},
+		"/orders/{orderId}": {
+			"get": {
+				"operationId": "GetOrder",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_OrderResponseDto-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get order by ID",
+				"tags": [
+					"Order"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "orderId",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			}
+		},
+		"/orders/generate-from-quote/{quoteId}": {
+			"post": {
+				"operationId": "GenerateOrder",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_OrderResponseDto-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Generate order from approved quote (could be triggered automatically but we expose API)",
+				"tags": [
+					"Order"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "quoteId",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			}
+		},
+		"/notifications/unread": {
+			"get": {
+				"operationId": "GetUnread",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_NotificationResponseDto-Array-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get unread notifications for logged-in user",
+				"tags": [
+					"Notification"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": []
+			}
+		},
+		"/notifications": {
+			"get": {
+				"operationId": "GetAll",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_NotificationResponseDto-Array-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get all notifications",
+				"tags": [
+					"Notification"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": []
+			}
+		},
+		"/notifications/mark-read": {
+			"post": {
+				"operationId": "MarkAsRead",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Mark notifications as read",
+				"tags": [
+					"Notification"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"ids": {
+										"items": {
+											"type": "number",
+											"format": "double"
+										},
+										"type": "array"
+									}
+								},
+								"required": [
+									"ids"
+								],
+								"type": "object"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/negotiations/room/quote/{quoteId}": {
+			"get": {
+				"operationId": "GetRoomByQuote",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_NegotiationRoomResponseDto-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get negotiation room by quote ID",
+				"tags": [
+					"Negotiation"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "quoteId",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			}
+		},
+		"/negotiations/messages": {
+			"post": {
+				"operationId": "SendMessage",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_MessageResponseDto-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Send a message in negotiation room",
+				"tags": [
+					"Negotiation"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/SendMessageDto"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/negotiations/rooms/{roomId}/messages": {
+			"get": {
+				"operationId": "GetMessages",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_MessageResponseDto-Array-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get message history of a room",
+				"tags": [
+					"Negotiation"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "roomId",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			}
+		},
+		"/negotiations/rooms/{roomId}/close": {
+			"post": {
+				"operationId": "CloseRoom",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Close a negotiation room",
+				"tags": [
+					"Negotiation"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "roomId",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			}
+		},
+		"/documents": {
+			"post": {
+				"operationId": "UploadDocument",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_DocumentResponseDto-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Upload a document reference (file upload handled via multer middleware; here we save metadata)",
+				"tags": [
+					"Document"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"filePath": {
+										"type": "string"
+									},
+									"fileName": {
+										"type": "string"
+									},
+									"quoteId": {
+										"type": "number",
+										"format": "double"
+									}
+								},
+								"required": [
+									"filePath",
+									"fileName",
+									"quoteId"
+								],
+								"type": "object"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/documents/quote/{quoteId}": {
+			"get": {
+				"operationId": "GetByQuote",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_DocumentResponseDto-Array-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get documents for a quote",
+				"tags": [
+					"Document"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "quoteId",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			}
+		},
+		"/companies": {
+			"get": {
+				"operationId": "GetAll",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_CompanyResponseDto-Array-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Company"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": []
+			}
+		},
+		"/companies/{id}": {
+			"get": {
+				"operationId": "GetById",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_CompanyResponseDto-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Company"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			}
+		},
+		"/categories": {
+			"get": {
+				"operationId": "GetAll",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_CategoryResponseDto-Array-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Category"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": []
+			}
+		},
+		"/categories/{id}": {
+			"get": {
+				"operationId": "GetById",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_CategoryResponseDto-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Category"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			}
+		},
+		"/buyer/profile": {
+			"get": {
+				"operationId": "GetProfile",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_BuyerResponseDto-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get buyer profile",
+				"tags": [
+					"Buyer"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": []
+			}
+		},
+		"/auth/buyer/login": {
+			"post": {
+				"operationId": "BuyerLogin",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/TokenResponseDto"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Auth"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/BuyerLoginRequestDto"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/auth/vendor/login": {
+			"post": {
+				"operationId": "VendorLogin",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/TokenResponseDto"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Auth"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/VendorLoginRequestDto"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/auth/refresh": {
+			"post": {
+				"operationId": "RefreshToken",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/TokenResponseDto"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Auth"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/RefreshTokenRequestDto"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/auth/logout": {
+			"post": {
+				"operationId": "Logout",
+				"responses": {
+					"204": {
+						"description": "No content"
+					}
+				},
+				"tags": [
+					"Auth"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/LogoutRequestDto"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/auth/buyer/register": {
+			"post": {
+				"operationId": "BuyerRegister",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/BuyerResponseDto"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Auth"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/RegisterBuyerRequestDto"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/auth/vendor/register": {
+			"post": {
+				"operationId": "VendorRegister",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/VendorResponseDto"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Auth"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/RegisterVendorRequestDto"
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"servers": [
+		{
+			"url": "/api"
+		}
+	]
+}

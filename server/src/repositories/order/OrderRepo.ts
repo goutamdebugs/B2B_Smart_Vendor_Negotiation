@@ -1,0 +1,23 @@
+// src/repositories/order/OrderRepo.ts
+import { BaseRepo } from "../../repositories/BaseRepo";
+import Order from "../../db/models/Order";
+
+export class OrderRepo extends BaseRepo<Order> {
+  constructor() {
+    super(Order);
+  }
+
+  async findByQuoteId(quoteId: number): Promise<Order | null> {
+    return this.model.findOne({ where: { quoteId } });
+  }
+
+  async findByOrderNumber(orderNumber: string): Promise<Order | null> {
+    return this.model.findOne({ where: { orderNumber } });
+  }
+
+  async findByIdWithDetails(id: number): Promise<Order | null> {
+    return this.model.findByPk(id, {
+      include: ['quote']
+    });
+  }
+}
