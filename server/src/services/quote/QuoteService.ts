@@ -12,12 +12,15 @@ import { UserFriendlyException } from "../../dtos/common/UserFriendlyException";
 import sequelize from "../../config/database";
 import { eventEmitter, EVENTS } from "../../utils/eventEmitter";
 import PurchaseRequest, { PurchaseRequestStatus } from "../../db/models/PurchaseRequest";
+import { OrderService } from "../order/OrderService";
+import { Transaction } from "sequelize"
 export class QuoteService {
   constructor(
     private quoteRepo: QuoteRepo = new QuoteRepo(),
     private purchaseRequestRepo: PurchaseRequestRepo = new PurchaseRequestRepo(),
     private notificationRepo: NotificationRepo = new NotificationRepo(),
-    private auditLogService: AuditLogService = new AuditLogService()
+    private auditLogService: AuditLogService = new AuditLogService(),
+     private orderService: OrderService = new OrderService()
   ) {}
 
   async createQuote(
@@ -131,7 +134,7 @@ export class QuoteService {
     }
   }
 
-  async approveQuote(buyerId: number, quoteId: number): Promise<QuoteResponseDto> {
+   async approveQuote(buyerId: number, quoteId: number): Promise<QuoteResponseDto> {
     const quote = await this.quoteRepo.findByIdWithDetails(quoteId);
     if (!quote) throw new UserFriendlyException("Quote not found", 404);
     if (quote.purchaseRequest.buyerId !== buyerId) {
@@ -144,7 +147,9 @@ export class QuoteService {
     const transaction = await sequelize.transaction();
     try {
       await this.quoteRepo.updateStatus(quote.id, QuoteStatus.APPROVED, transaction);
-      // will trigger order creation later via event
+
+    
+      await this.orderService.createOrderFromQuote(quoteId,transaction);
 
       await this.auditLogService.log({
         entityType: "Quote",
@@ -165,6 +170,7 @@ export class QuoteService {
       throw error;
     }
   }
+
 
   async getQuotesByVendorId(vendorId: number): Promise<QuoteResponseDto[]> {
   

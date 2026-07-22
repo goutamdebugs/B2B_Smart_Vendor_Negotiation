@@ -8,7 +8,7 @@ import { UserFriendlyException } from "../../dtos/common/UserFriendlyException";
 import { eventEmitter, EVENTS } from "../../utils/eventEmitter";
 import { v4 as uuidv4 } from "uuid";
 import Order from "../../db/models/Order";
-
+import { Transaction } from "sequelize";
 export class OrderService {
   constructor(
     private orderRepo: OrderRepo = new OrderRepo(),
@@ -16,12 +16,12 @@ export class OrderService {
     private auditLogService: AuditLogService = new AuditLogService()
   ) {}
 
-  async createOrderFromQuote(quoteId: number): Promise<OrderResponseDto> {
+  async createOrderFromQuote(quoteId: number, transaction?: Transaction): Promise<OrderResponseDto> {
     const quote = await this.quoteRepo.findByIdWithDetails(quoteId);
     if (!quote) throw new UserFriendlyException("Quote not found", 404);
-    if (quote.status !== "approved") {
-      throw new UserFriendlyException("Quote not approved yet", 400);
-    }
+    // if (quote.status !== "approved") {
+    //   throw new UserFriendlyException("Quote not approved yet", 400);
+    // }
 
     // Check order already exists
     const existingOrder = await this.orderRepo.findByQuoteId(quoteId);
@@ -35,7 +35,7 @@ export class OrderService {
       orderNumber,
       totalAmount: quote.price,
       status: "pending",
-    });
+    },transaction);
 
     await this.auditLogService.log({
       entityType: "Order",
