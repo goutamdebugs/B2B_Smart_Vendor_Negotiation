@@ -12,6 +12,9 @@ import { OrderRoute } from "./order/OrderRoute";
 // import { DocumentRoute } from "./document/DocumentRoute";
 // import { AuditRoute } from "./audit/AuditRoute";
 
+import { PaymentRoute } from "./payment/PaymentRoute";
+
+
 const router = express.Router();
 
 router.use("/auth", new AuthRoute().router);
@@ -26,5 +29,5 @@ router.use("/notifications", new NotificationRoute().router);
 router.use("/orders", new OrderRoute().router);
 // router.use("/documents", new DocumentRoute().router);
 // router.use("/audit-logs", new AuditRoute().router);
-
+router.use("/payments", new PaymentRoute().router)
 export default router;

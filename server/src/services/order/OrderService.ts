@@ -16,18 +16,51 @@ export class OrderService {
     private auditLogService: AuditLogService = new AuditLogService()
   ) {}
 
+  // async createOrderFromQuote(quoteId: number, transaction?: Transaction): Promise<OrderResponseDto> {
+  //   const quote = await this.quoteRepo.findByIdWithDetails(quoteId);
+  //   if (!quote) throw new UserFriendlyException("Quote not found", 404);
+  //   // if (quote.status !== "approved") {
+  //   //   throw new UserFriendlyException("Quote not approved yet", 400);
+  //   // }
+
+  //   // Check order already exists
+  //   const existingOrder = await this.orderRepo.findByQuoteId(quoteId);
+  //   if (existingOrder) throw new UserFriendlyException("Order already created", 400);
+
+  //   const orderNumber = `ORD-${uuidv4().slice(0, 8).toUpperCase()}`;
+  //   const order = await this.orderRepo.create({
+  //     quoteId: quote.id,
+  //     buyerId: quote.purchaseRequest.buyerId,
+  //     vendorId: quote.vendorId,
+  //     orderNumber,
+  //     totalAmount: quote.price,
+  //     status: "pending",
+  //   },transaction);
+
+  //   await this.auditLogService.log({
+  //     entityType: "Order",
+  //     entityId: order.id,
+  //     action: "created",
+  //     performedByType: "system",
+  //   });
+
+  //   eventEmitter.emit(EVENTS.ORDER_CREATED, { orderId: order.id });
+
+  //   const fullOrder = await this.orderRepo.findByIdWithDetails(order.id);
+  //   return mapper.map(fullOrder!, Order, OrderResponseDto);
+  // }
+
   async createOrderFromQuote(quoteId: number, transaction?: Transaction): Promise<OrderResponseDto> {
     const quote = await this.quoteRepo.findByIdWithDetails(quoteId);
     if (!quote) throw new UserFriendlyException("Quote not found", 404);
-    // if (quote.status !== "approved") {
-    //   throw new UserFriendlyException("Quote not approved yet", 400);
-    // }
 
     // Check order already exists
     const existingOrder = await this.orderRepo.findByQuoteId(quoteId);
     if (existingOrder) throw new UserFriendlyException("Order already created", 400);
 
     const orderNumber = `ORD-${uuidv4().slice(0, 8).toUpperCase()}`;
+    
+    
     const order = await this.orderRepo.create({
       quoteId: quote.id,
       buyerId: quote.purchaseRequest.buyerId,
@@ -35,7 +68,7 @@ export class OrderService {
       orderNumber,
       totalAmount: quote.price,
       status: "pending",
-    },transaction);
+    }, transaction);
 
     await this.auditLogService.log({
       entityType: "Order",
@@ -46,13 +79,21 @@ export class OrderService {
 
     eventEmitter.emit(EVENTS.ORDER_CREATED, { orderId: order.id });
 
-    const fullOrder = await this.orderRepo.findByIdWithDetails(order.id);
-    return mapper.map(fullOrder!, Order, OrderResponseDto);
+    
+    const fullOrder = await this.orderRepo.findByIdWithDetails(order.id, transaction); 
+    
+    if (!fullOrder) {
+      throw new UserFriendlyException("Failed to fetch newly created order", 500);
+    }
+
+    return mapper.map(fullOrder, Order, OrderResponseDto);
   }
+
 
   async getOrderById(orderId: number): Promise<OrderResponseDto> {
     const order = await this.orderRepo.findByIdWithDetails(orderId);
     if (!order) throw new UserFriendlyException("Order not found", 404);
     return mapper.map(order, Order, OrderResponseDto);
   }
+  
 }

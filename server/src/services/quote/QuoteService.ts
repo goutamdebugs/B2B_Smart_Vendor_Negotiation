@@ -27,7 +27,7 @@ export class QuoteService {
     vendorId: number,
     dto: CreateQuoteDto
   ): Promise<QuoteResponseDto> {
-    // Ensure purchase request exists and is open
+    
     const pr = await this.purchaseRequestRepo.findById(dto.purchaseRequestId);
     if (!pr) throw new UserFriendlyException("Purchase Request not found", 404);
     if (pr.status !== PurchaseRequestStatus.OPEN) {
@@ -105,9 +105,6 @@ export class QuoteService {
     const transaction = await sequelize.transaction();
     try {
       await this.quoteRepo.updateStatus(quote.id, QuoteStatus.SELECTED, transaction);
-      // (Optionally reject others)
-      // Update purchase request status? maybe to AWARDED later
-
       await this.auditLogService.log({
         entityType: "Quote",
         entityId: quote.id,
@@ -137,19 +134,27 @@ export class QuoteService {
    async approveQuote(buyerId: number, quoteId: number): Promise<QuoteResponseDto> {
     const quote = await this.quoteRepo.findByIdWithDetails(quoteId);
     if (!quote) throw new UserFriendlyException("Quote not found", 404);
+    
     if (quote.purchaseRequest.buyerId !== buyerId) {
       throw new UserFriendlyException("Unauthorized", 403);
     }
-    if (quote.status !== QuoteStatus.SELECTED) {
-      throw new UserFriendlyException("Only selected quotes can be approved", 400);
+    
+    if (quote.status !== QuoteStatus.SELECTED && quote.status !== QuoteStatus.SUBMITTED) {
+      throw new UserFriendlyException("Only active quotes can be approved", 400);
     }
-
+    
     const transaction = await sequelize.transaction();
     try {
+    
       await this.quoteRepo.updateStatus(quote.id, QuoteStatus.APPROVED, transaction);
 
-    
-      await this.orderService.createOrderFromQuote(quoteId,transaction);
+      
+      await this.purchaseRequestRepo.updateStatus(
+        quote.purchaseRequestId, 
+        PurchaseRequestStatus.CLOSED, 
+        transaction
+      );
+      await this.orderService.createOrderFromQuote(quoteId, transaction);
 
       await this.auditLogService.log({
         entityType: "Quote",
@@ -159,14 +164,17 @@ export class QuoteService {
         performedById: buyerId,
       });
 
+    
       await transaction.commit();
 
+    
       eventEmitter.emit(EVENTS.QUOTE_APPROVED, { quoteId: quote.id });
-
+      
       const updated = await this.quoteRepo.findByIdWithDetails(quote.id);
       return mapper.map(updated!, Quote, QuoteResponseDto);
     } catch (error) {
       await transaction.rollback();
+      console.error("Approve Quote Error: ", error); 
       throw error;
     }
   }

@@ -13,7 +13,7 @@ export class OrderRoute {
 
   private initializeRoutes(): void {
     this.setupGetOrderRoute();
-    this.setupGenerateOrderRoute();
+    // this.setupGenerateOrderRoute();
   }
 
   private setupGetOrderRoute(): void {
@@ -27,14 +27,14 @@ export class OrderRoute {
     );
   }
 
-  private setupGenerateOrderRoute(): void {
-    // generateOrder expects the quoteId from URL
-    this.router.post(
-      "/generate-from-quote/:quoteId",
-      authenticate,
-      asyncHandler(async (req, res, next) =>
-        this.controller.generateOrder(Number(req.params.quoteId))
-      )
-    );
-  }
+  // private setupGenerateOrderRoute(): void {
+  //   // generateOrder expects the quoteId from URL
+  //   this.router.post(
+  //     "/generate-from-quote/:quoteId",
+  //     authenticate,
+  //     asyncHandler(async (req, res, next) =>
+  //       this.controller.generateOrder(Number(req.params.quoteId))
+  //     )
+  //   );
+  // }
 }

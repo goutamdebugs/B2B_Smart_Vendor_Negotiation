@@ -1,7 +1,7 @@
 // src/repositories/order/OrderRepo.ts
 import { BaseRepo } from "../../repositories/BaseRepo";
 import Order from "../../db/models/Order";
-
+import { Transaction } from "sequelize";
 export class OrderRepo extends BaseRepo<Order> {
   constructor() {
     super(Order);
@@ -15,9 +15,14 @@ export class OrderRepo extends BaseRepo<Order> {
     return this.model.findOne({ where: { orderNumber } });
   }
 
-  async findByIdWithDetails(id: number): Promise<Order | null> {
+  async findByIdWithDetails(id: number,transaction?: Transaction): Promise<Order | null> {
     return this.model.findByPk(id, {
-      include: ['quote']
+      include: ['buyer', 'vendor', 'quote'],
+      transaction
     });
+  }
+
+  async updateStatus(id: number, status: string, transaction?: Transaction): Promise<void> {
+    await this.model.update({ status: status as any }, { where: { id }, transaction });
   }
 }

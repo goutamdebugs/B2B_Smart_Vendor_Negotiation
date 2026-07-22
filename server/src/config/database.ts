@@ -17,6 +17,7 @@ import Notification from "../db/models/Notification";
 import Document from "../db/models/Document";
 import RefreshToken from "../db/models/RefreshToken";
 import AuditLog from "../db/models/AuditLog";
+import Payment from "../db/models/Payment";
 
 dotenv.config();
 
@@ -65,7 +66,8 @@ const sequelize = new Sequelize({
     PurchaseRequest,         // Depends on Buyer
     PurchaseRequestCategory, // Junction: Depends on PurchaseRequest & Category
     Quote,                   // Depends on PurchaseRequest & Vendor
-    Order,                   // Depends on Quote
+    Order,    
+    Payment,               // Depends on Quote
 
     // --- Chat / Negotiation ---
     NegotiationRoom,         // Depends on Quote

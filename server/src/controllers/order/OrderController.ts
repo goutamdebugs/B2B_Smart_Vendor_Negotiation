@@ -26,10 +26,10 @@ export class OrderController extends Controller {
   /**
    * Generate order from approved quote (could be triggered automatically but we expose API)
    */
-  @Post("generate-from-quote/{quoteId}")
-  public async generateOrder(
-    @Path() quoteId: number
-  ): Promise<ResponseDto<OrderResponseDto | null>> {
-    return ResponseDto.ReturnResult(() => this.orderService.createOrderFromQuote(quoteId));
-  }
+  // @Post("generate-from-quote/{quoteId}")
+  // public async generateOrder(
+  //   @Path() quoteId: number
+  // ): Promise<ResponseDto<OrderResponseDto | null>> {
+  //   return ResponseDto.ReturnResult(() => this.orderService.createOrderFromQuote(quoteId));
+  // }
 }

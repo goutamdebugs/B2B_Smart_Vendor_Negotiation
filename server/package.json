@@ -46,7 +46,7 @@
     "sequelize": "^6.37.8",
     "sequelize-typescript": "^2.1.6",
     "socket.io": "^4.8.3",
-    "stripe": "^22.3.0",
+    "stripe": "^22.3.2",
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1",
     "tsoa": "^6.6.0"

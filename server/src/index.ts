@@ -12,6 +12,11 @@ import { errorHandler } from "./middlewares/errorHandler";
 import sequelize from "./config/database";
 import http from "http";
 import { initSocket } from "./socket/socketManager";
+import { webhookRouter } from "./routes/payment/PaymentWebhook";
+
+
+
+
 const app = express();
 const server = http.createServer(app);
 initSocket(server);
@@ -48,6 +53,10 @@ app.use(compression());
 // ---------------------------------------------------------------------------
 // Body Parsing & Cookies
 // ---------------------------------------------------------------------------
+
+app.use("/api/webhooks/stripe", webhookRouter);
+
+// ------------------------------------------------------
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());

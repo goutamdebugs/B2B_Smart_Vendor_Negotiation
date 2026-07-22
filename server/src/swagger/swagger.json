@@ -451,6 +451,82 @@
 				"type": "object",
 				"additionalProperties": false
 			},
+			"PaymentResponseDto": {
+				"properties": {
+					"id": {
+						"type": "number",
+						"format": "double"
+					},
+					"orderId": {
+						"type": "number",
+						"format": "double"
+					},
+					"buyerId": {
+						"type": "number",
+						"format": "double"
+					},
+					"vendorId": {
+						"type": "number",
+						"format": "double"
+					},
+					"amount": {
+						"type": "number",
+						"format": "double"
+					},
+					"currency": {
+						"type": "string"
+					},
+					"status": {
+						"type": "string"
+					},
+					"stripePaymentIntentId": {
+						"type": "string"
+					},
+					"clientSecret": {
+						"type": "string"
+					},
+					"receiptUrl": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"updatedAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"checkoutUrl": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"orderId",
+					"buyerId",
+					"vendorId",
+					"amount",
+					"currency",
+					"status",
+					"createdAt",
+					"updatedAt"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"CreatePaymentIntentDto": {
+				"properties": {
+					"orderId": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"orderId"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
 			"OrderResponseDto": {
 				"properties": {
 					"id": {
@@ -1677,6 +1753,83 @@
 				"parameters": []
 			}
 		},
+		"/payments/create-checkout": {
+			"post": {
+				"operationId": "CreateCheckoutSession",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PaymentResponseDto"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Payment"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CreatePaymentIntentDto"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/payments/order/{orderId}": {
+			"get": {
+				"operationId": "GetPaymentForOrder",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"allOf": [
+										{
+											"$ref": "#/components/schemas/PaymentResponseDto"
+										}
+									],
+									"nullable": true
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Payment"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "orderId",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			}
+		},
 		"/orders/{orderId}": {
 			"get": {
 				"operationId": "GetOrder",
@@ -1705,43 +1858,6 @@
 					{
 						"in": "path",
 						"name": "orderId",
-						"required": true,
-						"schema": {
-							"format": "double",
-							"type": "number"
-						}
-					}
-				]
-			}
-		},
-		"/orders/generate-from-quote/{quoteId}": {
-			"post": {
-				"operationId": "GenerateOrder",
-				"responses": {
-					"200": {
-						"description": "Ok",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/ResponseDto_OrderResponseDto-or-null_"
-								}
-							}
-						}
-					}
-				},
-				"description": "Generate order from approved quote (could be triggered automatically but we expose API)",
-				"tags": [
-					"Order"
-				],
-				"security": [
-					{
-						"jwt": []
-					}
-				],
-				"parameters": [
-					{
-						"in": "path",
-						"name": "quoteId",
 						"required": true,
 						"schema": {
 							"format": "double",

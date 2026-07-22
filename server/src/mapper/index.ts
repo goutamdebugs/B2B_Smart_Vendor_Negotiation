@@ -30,6 +30,9 @@ import { NotificationResponseDto } from "../dtos/notification/NotificationRespon
 import { DocumentResponseDto } from "../dtos/document/DocumentResponseDto";
 import { CompanyResponseDto } from "../dtos/company/CompanyResponseDto";
 import { UpdateVendorCategoriesDto } from "../dtos/vendor/UpdateVendorCategoriesDto";
+import Payment from "../db/models/Payment";
+import { PaymentResponseDto } from "../dtos/payment/PaymentResponseDto";
+
 // Initialize Mapper
 export const mapper = createMapper({
   strategyInitializer: sequelize(),
@@ -125,3 +128,16 @@ createMap(
       )
     )
   );
+
+
+
+ 
+  createMap(
+  mapper,
+  Payment,
+  PaymentResponseDto,
+  forMember(
+    (dest) => dest.checkoutUrl,
+    mapFrom((src) => (src as any).checkoutUrl || undefined)
+  )
+);
