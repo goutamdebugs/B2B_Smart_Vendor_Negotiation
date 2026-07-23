@@ -89,6 +89,300 @@
 				"type": "object",
 				"additionalProperties": false
 			},
+			"Record_string.number_": {
+				"properties": {},
+				"additionalProperties": {
+					"type": "number",
+					"format": "double"
+				},
+				"type": "object",
+				"description": "Construct a type with a set of properties K of type T"
+			},
+			"VendorSalesReportDto": {
+				"properties": {
+					"vendorId": {
+						"type": "number",
+						"format": "double"
+					},
+					"vendorEmail": {
+						"type": "string"
+					},
+					"vendorName": {
+						"type": "string"
+					},
+					"reportPeriod": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"totalSales": {
+						"type": "number",
+						"format": "double"
+					},
+					"totalOrders": {
+						"type": "number",
+						"format": "double"
+					},
+					"averageOrderValue": {
+						"type": "number",
+						"format": "double"
+					},
+					"categoryBreakdown": {
+						"$ref": "#/components/schemas/Record_string.number_"
+					},
+					"bestCategory": {
+						"type": "string"
+					},
+					"bestCategorySales": {
+						"type": "number",
+						"format": "double"
+					},
+					"growthPercentage": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"previousMonthSales": {
+						"type": "number",
+						"format": "double",
+						"nullable": true
+					},
+					"reportGeneratedAt": {
+						"type": "string",
+						"format": "date-time"
+					}
+				},
+				"required": [
+					"vendorId",
+					"vendorEmail",
+					"vendorName",
+					"reportPeriod",
+					"totalSales",
+					"totalOrders",
+					"averageOrderValue",
+					"categoryBreakdown",
+					"bestCategory",
+					"bestCategorySales",
+					"growthPercentage",
+					"previousMonthSales",
+					"reportGeneratedAt"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto_VendorSalesReportDto-or-null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/VendorSalesReportDto"
+							}
+						],
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"GenerateReportResponseDto": {
+				"properties": {
+					"success": {
+						"type": "boolean"
+					},
+					"downloadUrl": {
+						"type": "string"
+					},
+					"filePath": {
+						"type": "string"
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"$ref": "#/components/schemas/VendorSalesReportDto"
+					}
+				},
+				"required": [
+					"success"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto_GenerateReportResponseDto-or-null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/GenerateReportResponseDto"
+							}
+						],
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto__latestReport-VendorSalesReportDto-or-null--totalReports-number--totalSalesAllTime-number--averageMonthlySales-number--bestCategoryOverall-string_-or-null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"properties": {
+							"bestCategoryOverall": {
+								"type": "string"
+							},
+							"averageMonthlySales": {
+								"type": "number",
+								"format": "double"
+							},
+							"totalSalesAllTime": {
+								"type": "number",
+								"format": "double"
+							},
+							"totalReports": {
+								"type": "number",
+								"format": "double"
+							},
+							"latestReport": {
+								"allOf": [
+									{
+										"$ref": "#/components/schemas/VendorSalesReportDto"
+									}
+								],
+								"nullable": true
+							}
+						},
+						"required": [
+							"bestCategoryOverall",
+							"averageMonthlySales",
+							"totalSalesAllTime",
+							"totalReports",
+							"latestReport"
+						],
+						"type": "object",
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ResponseDto__total-number--success-number--failed-number--errors-string-Array_-or-null_": {
+				"properties": {
+					"Error": {},
+					"Result": {
+						"properties": {
+							"errors": {
+								"items": {
+									"type": "string"
+								},
+								"type": "array"
+							},
+							"failed": {
+								"type": "number",
+								"format": "double"
+							},
+							"success": {
+								"type": "number",
+								"format": "double"
+							},
+							"total": {
+								"type": "number",
+								"format": "double"
+							}
+						},
+						"required": [
+							"errors",
+							"failed",
+							"success",
+							"total"
+						],
+						"type": "object",
+						"nullable": true
+					},
+					"Success": {
+						"type": "boolean"
+					},
+					"TargetUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"UnAuthorizedRequest": {
+						"type": "boolean"
+					},
+					"StatusCode": {
+						"type": "number",
+						"format": "double"
+					},
+					"LogError": {}
+				},
+				"required": [
+					"Error",
+					"Success",
+					"UnAuthorizedRequest"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
 			"BuyerResponseDto": {
 				"properties": {
 					"id": {
@@ -1450,6 +1744,242 @@
 						}
 					}
 				}
+			}
+		},
+		"/reports/latest": {
+			"get": {
+				"operationId": "GetLatestReport",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_VendorSalesReportDto-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get latest report for the logged-in vendor",
+				"tags": [
+					"Report"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": []
+			}
+		},
+		"/reports/monthly": {
+			"get": {
+				"operationId": "GetMonthlyReport",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_VendorSalesReportDto-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get monthly report for the logged-in vendor",
+				"tags": [
+					"Report"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "year",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "month",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			}
+		},
+		"/reports/custom": {
+			"get": {
+				"operationId": "GetCustomReport",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_GenerateReportResponseDto-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get custom report for a date range for the logged-in vendor",
+				"tags": [
+					"Report"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "fromDate",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "toDate",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/reports/summary": {
+			"get": {
+				"operationId": "GetReportSummary",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto__latestReport-VendorSalesReportDto-or-null--totalReports-number--totalSalesAllTime-number--averageMonthlySales-number--bestCategoryOverall-string_-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get report summary for vendor dashboard",
+				"tags": [
+					"Report"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": []
+			}
+		},
+		"/reports/generate": {
+			"post": {
+				"operationId": "GenerateReport",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto_VendorSalesReportDto-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Generate report for the logged-in vendor for a specific month",
+				"tags": [
+					"Report"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "year",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "month",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
+			}
+		},
+		"/reports/generate-all": {
+			"post": {
+				"operationId": "GenerateAllReports",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ResponseDto__total-number--success-number--failed-number--errors-string-Array_-or-null_"
+								}
+							}
+						}
+					}
+				},
+				"description": "Generate reports for all vendors for a specific month (Admin only)",
+				"tags": [
+					"Report"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "year",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					},
+					{
+						"in": "query",
+						"name": "month",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
 			}
 		},
 		"/quotes": {

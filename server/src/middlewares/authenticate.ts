@@ -1,13 +1,9 @@
-// src/middlewares/authenticate.ts
+
 import { Request, Response, NextFunction } from "express";
 import { verifyAccessToken } from "../utils/jwt";
 import { UserFriendlyException } from "../dtos/common/UserFriendlyException";
 
-/**
- * Authentication middleware for both Buyer and Vendor.
- * Extracts JWT from Authorization header, verifies it,
- * and attaches the decoded payload to req.user.
- */
+
 export const authenticate = (req: Request, res: Response, next: NextFunction) => {
   try {
     const authHeader = req.headers.authorization;
@@ -19,7 +15,12 @@ export const authenticate = (req: Request, res: Response, next: NextFunction) =>
     const decoded = verifyAccessToken(token as string);
 
     // Attach user info to request. Expected shape: { id, email, userType: "buyer" | "vendor" }
-    (req as any).user = decoded;
+    req.user = {
+      id: decoded.id,
+      email: decoded.email,
+      userType: decoded.userType
+    };
+    console.log(decoded)
 
     next();
   } catch (error: any) {

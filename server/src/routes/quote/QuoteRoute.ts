@@ -63,14 +63,14 @@ export class QuoteRoute {
     );
   }
 
-  private setUpMyQ(): void {
-    this.router.get("/my-quotes", authenticate, async (req, res, next) => {
-      try {
+ private setUpMyQ(): void {
+    this.router.get(
+      "/my-quotes",
+      authenticate,
+      asyncHandler(async (req, res) => {
         const response = await this.controller.getMyQuotes(req);
-        res.json(response);
-      } catch (error) {
-        next(error);
-      }
-    });
+        return res.json(response); 
+      })
+    );
   }
 }

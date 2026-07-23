@@ -32,6 +32,8 @@ import { CompanyResponseDto } from "../dtos/company/CompanyResponseDto";
 import { UpdateVendorCategoriesDto } from "../dtos/vendor/UpdateVendorCategoriesDto";
 import Payment from "../db/models/Payment";
 import { PaymentResponseDto } from "../dtos/payment/PaymentResponseDto";
+import VendorSalesReport from "../db/models/VendorSalesReport";
+import { VendorSalesReportDto } from "../dtos";
 
 // Initialize Mapper
 export const mapper = createMapper({
@@ -140,4 +142,23 @@ createMap(
     (dest) => dest.checkoutUrl,
     mapFrom((src) => (src as any).checkoutUrl || undefined)
   )
+);
+
+createMap(
+  mapper,
+  VendorSalesReport,
+  VendorSalesReportDto,
+  // vendorEmail and vendorName come from the associated Vendor
+  forMember(
+    (dest) => dest.vendorEmail,
+    mapFrom((src) => src.vendor?.email || '')
+  ),
+  forMember(
+    (dest) => dest.vendorName,
+    mapFrom((src) => src.vendor?.contactPerson || src.vendor?.companyName || '')
+  ), forMember(
+    (dest) => dest.vendorName,
+    mapFrom((src) => src.vendor?.contactPerson || src.vendor?.companyName || '')
+  ),
+
 );

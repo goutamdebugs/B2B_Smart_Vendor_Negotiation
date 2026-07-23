@@ -18,6 +18,7 @@ import Document from "../db/models/Document";
 import RefreshToken from "../db/models/RefreshToken";
 import AuditLog from "../db/models/AuditLog";
 import Payment from "../db/models/Payment";
+import VendorSalesReport from "../db/models/VendorSalesReport";
 
 dotenv.config();
 
@@ -77,6 +78,7 @@ const sequelize = new Sequelize({
     Notification,            // Depends on Vendor/Buyer
     Document,                // Depends on Vendor/Quote/PurchaseRequest
     RefreshToken,            // Depends on Buyer/Vendor
+    VendorSalesReport
   ],
 });
 

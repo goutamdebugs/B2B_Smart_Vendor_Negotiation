@@ -28,13 +28,12 @@ export class VendorService {
       throw new UserFriendlyException("Vendor not found", 404);
     }
 
-    // Validate all category IDs exist
+    
     const categories = await this.categoryRepo.findByIds(dto.categoryIds);
     if (categories.length !== dto.categoryIds.length) {
       throw new UserFriendlyException("One or more categories invalid", 400);
     }
 
-    // Update vendor-category associations
     await (vendor as any).setCategories(dto.categoryIds);
 
     // Return updated vendor with categories

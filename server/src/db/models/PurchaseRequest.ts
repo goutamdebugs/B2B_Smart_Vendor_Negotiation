@@ -75,4 +75,7 @@ export default class PurchaseRequest extends Model<PurchaseRequest, IPurchaseReq
 
   @HasMany(() => Quote)
   declare quotes: Quote[];
+
+  @HasMany(() => PurchaseRequestCategory)
+declare purchaseRequestCategories: PurchaseRequestCategory[];
 }

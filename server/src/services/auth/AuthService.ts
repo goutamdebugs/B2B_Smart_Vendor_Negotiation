@@ -34,19 +34,19 @@ export class AuthService {
 
     const payload = { id: buyer.id, email: buyer.email, userType: "buyer" };
     const accessToken = signAccessToken(payload);
-    const refreshToken = uuidv4(); // use random string for refresh token
-
+    const refreshToken = uuidv4();
+    
     await this.refreshTokenRepo.create({
       userType: "buyer",
       userId: buyer.id,
       token: refreshToken,
-      expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days
+      expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
     });
 
     return {
       accessToken,
       refreshToken,
-      expiresIn: 900, // example
+      expiresIn: 900, 
     };
   }
 

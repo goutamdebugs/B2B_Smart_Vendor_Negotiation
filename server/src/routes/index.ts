@@ -9,6 +9,7 @@ import { QuoteRoute } from "./quote/QuoteRoute";
 import { NegotiationRoute } from "./negotiation/NegotiationRoute";
 import { NotificationRoute } from "./notification/NotificationRoute";
 import { OrderRoute } from "./order/OrderRoute";
+import { ReportRoute } from "./report/ReportRoute";
 // import { DocumentRoute } from "./document/DocumentRoute";
 // import { AuditRoute } from "./audit/AuditRoute";
 
@@ -27,6 +28,7 @@ router.use("/quotes", new QuoteRoute().router);
 router.use("/negotiations", new NegotiationRoute().router);
 router.use("/notifications", new NotificationRoute().router);
 router.use("/orders", new OrderRoute().router);
+router.use("/reports",new ReportRoute().router)
 // router.use("/documents", new DocumentRoute().router);
 // router.use("/audit-logs", new AuditRoute().router);
 router.use("/payments", new PaymentRoute().router)
