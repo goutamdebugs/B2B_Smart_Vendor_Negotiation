@@ -8,7 +8,7 @@ import { BuyerLoginRequestDto } from "../../dtos/auth/BuyerLoginRequestDto";
 import { VendorLoginRequestDto } from "../../dtos/auth/VendorLoginRequestDto";
 import { signAccessToken, signRefreshToken, verifyAccessToken } from "../../utils/jwt";
 import bcrypt from "bcrypt";
-import { v4 as uuidv4 } from "uuid"; // for refresh token string
+import { v4 as uuidv4 } from "uuid"; 
 import { RegisterBuyerRequestDto } from "../../dtos/auth/RegisterBuyerRequestDto";
 import { BuyerResponseDto } from "../../dtos/buyer/BuyerResponseDto";
 import { VendorResponseDto } from "../../dtos/vendor/VendorResponseDto";
