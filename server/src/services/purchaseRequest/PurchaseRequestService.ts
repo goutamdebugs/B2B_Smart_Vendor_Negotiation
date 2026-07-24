@@ -9,7 +9,7 @@ import { CreatePurchaseRequestDto } from "../../dtos/purchaseRequest/CreatePurch
 import { PurchaseRequestResponseDto } from "../../dtos/purchaseRequest/PurchaseRequestResponseDto";
 import PurchaseRequest, { PurchaseRequestStatus } from "../../db/models/PurchaseRequest";
 import { UserFriendlyException } from "../../dtos/common/UserFriendlyException";
-import sequelize from "../../config/database"; // adjust path to your sequelize instance
+import sequelize from "../../config/database";
 import { eventEmitter, EVENTS } from "../../utils/eventEmitter";
 
 export class PurchaseRequestService {
@@ -93,19 +93,29 @@ async create(
   }
 }
 
-  async getById(id: number): Promise<PurchaseRequestResponseDto> {
+    async getById(
+    id: number,
+    userId: number,
+    userType: string
+  ): Promise<PurchaseRequestResponseDto> {
     const pr = await this.purchaseRequestRepo.findByIdWithDetails(id);
     if (!pr) throw new UserFriendlyException("Purchase Request not found", 404);
+
+    if (userType === "buyer" && pr.buyerId !== userId) {
+      throw new UserFriendlyException("You are not authorized to view this request", 403);
+    }
+
     return mapper.map(pr, PurchaseRequest, PurchaseRequestResponseDto);
   }
 
   async getAllForBuyer(buyerId: number): Promise<PurchaseRequestResponseDto[]> {
     const prs = await this.purchaseRequestRepo.findAllForBuyer(buyerId);
-   return mapper.mapArray(prs, PurchaseRequest, PurchaseRequestResponseDto);
+    return mapper.mapArray(prs, PurchaseRequest, PurchaseRequestResponseDto);
   }
- public async getAllOpenRequests(): Promise<PurchaseRequest[]> {
+
+  public async getAllOpenRequests(): Promise<PurchaseRequestResponseDto[]> {
     const requests = await this.purchaseRequestRepo.findAllOpen();
-    return requests;
+    return mapper.mapArray(requests, PurchaseRequest, PurchaseRequestResponseDto);
   }
 
 }

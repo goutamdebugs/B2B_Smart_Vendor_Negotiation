@@ -1,4 +1,4 @@
-// src/services/quote/QuoteService.ts
+
 import { QuoteRepo } from "../../repositories/quote/QuoteRepo";
 import { PurchaseRequestRepo } from "../../repositories/purchaseRequest/PurchaseRequestRepo";
 import { NotificationRepo } from "../../repositories/notification/NotificationRepo";
@@ -86,15 +86,21 @@ export class QuoteService {
   }
 
   async getQuotesForPurchaseRequest(
-    purchaseRequestId: number
-  ): Promise<QuoteResponseDto[]> {
-    const quotes = await this.quoteRepo.findByPurchaseRequestId(purchaseRequestId);
-    
-    
-    
-    return mapper.mapArray(quotes, Quote, QuoteResponseDto);
+  userId: number,
+  purchaseRequestId: number
+): Promise<QuoteResponseDto[]> {
+  const pr = await this.purchaseRequestRepo.findById(purchaseRequestId);
+  if (!pr) throw new UserFriendlyException("Purchase Request not found", 404);
+  if (pr.buyerId !== userId) {
+    throw new UserFriendlyException(
+      "You are not authorized to view quotes for this purchase request",
+      403
+    );
   }
 
+  const quotes = await this.quoteRepo.findByPurchaseRequestId(purchaseRequestId);
+  return mapper.mapArray(quotes, Quote, QuoteResponseDto);
+}
   async selectQuote(buyerId: number, dto: SelectQuoteDto): Promise<QuoteResponseDto> {
     const quote = await this.quoteRepo.findByIdWithDetails(dto.quoteId);
     if (!quote) throw new UserFriendlyException("Quote not found", 404);

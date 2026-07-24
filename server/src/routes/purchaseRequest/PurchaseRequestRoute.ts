@@ -32,15 +32,14 @@ export class PurchaseRequestRoute {
   }
 
   private setupGetByIdRoute(): void {
-    // getById expects the numeric id from URL
-    this.router.get(
-      "/:id",
-      authenticate,
-      asyncHandler(async (req, res, next) =>
-        this.controller.getById(Number(req.params.id))
-      )
-    );
-  }
+  this.router.get(
+    "/:id",
+    authenticate,
+    asyncHandler(async (req, res, next) =>
+      this.controller.getById(req, Number(req.params.id))
+    )
+  );
+}
 
   private setupGetMyRequestsRoute(): void {
     // getMyRequests expects the Express request (to get buyerId)
@@ -59,7 +58,7 @@ export class PurchaseRequestRoute {
       "/open",
       authenticate, 
       asyncHandler(async (req, res, next) =>
-        this.controller.getAllOpenRequests()
+        this.controller.getAllOpenRequests(req)
       )
     );
   }

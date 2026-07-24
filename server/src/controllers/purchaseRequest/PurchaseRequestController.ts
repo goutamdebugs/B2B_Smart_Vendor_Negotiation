@@ -6,6 +6,7 @@ import { CreatePurchaseRequestDto } from "../../dtos/purchaseRequest/CreatePurch
 import { PurchaseRequestResponseDto } from "../../dtos/purchaseRequest/PurchaseRequestResponseDto";
 import { ResponseDto } from "../../dtos/common/ResponseDto";
 import { Request as ExpressRequest } from "express";
+import { UserFriendlyException } from "../../dtos/common/UserFriendlyException";
 
 @Route("purchase-requests")
 @Tags("PurchaseRequest")
@@ -18,14 +19,20 @@ export class PurchaseRequestController extends Controller {
   }
 
   /**
-   * Create a new purchase request
+   * Create a new purchase request (buyer only)
    */
   @Post()
   public async create(
     @Request() req: ExpressRequest,
     @Body() body: CreatePurchaseRequestDto
   ): Promise<ResponseDto<PurchaseRequestResponseDto | null>> {
-    const buyerId = (req as any).user.id;
+    if (!req.user) {
+      throw new UserFriendlyException("Authentication required", 401);
+    }
+    if (req.user.userType !== "buyer") {
+      throw new UserFriendlyException("Only buyers can create purchase requests", 403);
+    }
+    const buyerId = req.user.id;
     return ResponseDto.ReturnResult(() => this.purchaseRequestService.create(buyerId, body));
   }
 
@@ -34,9 +41,15 @@ export class PurchaseRequestController extends Controller {
    */
   @Get("{id}")
   public async getById(
+    @Request() req: ExpressRequest,
     @Path() id: number
   ): Promise<ResponseDto<PurchaseRequestResponseDto | null>> {
-    return ResponseDto.ReturnResult(() => this.purchaseRequestService.getById(id));
+    if (!req.user) {
+      throw new UserFriendlyException("Authentication required", 401);
+    }
+    return ResponseDto.ReturnResult(() =>
+      this.purchaseRequestService.getById(id, req.user!.id, req.user!.userType!)
+    );
   }
 
   /**
@@ -46,16 +59,26 @@ export class PurchaseRequestController extends Controller {
   public async getMyRequests(
     @Request() req: ExpressRequest
   ): Promise<ResponseDto<PurchaseRequestResponseDto[] | null>> {
-    const buyerId = (req as any).user.id;
+    if (!req.user) {
+      throw new UserFriendlyException("Authentication required", 401);
+    }
+    if (req.user.userType !== "buyer") {
+      throw new UserFriendlyException("Only buyers can access their requests", 403);
+    }
+    const buyerId = req.user.id;
     return ResponseDto.ReturnResult(() => this.purchaseRequestService.getAllForBuyer(buyerId));
   }
 
-
-  
-@Get("open")
-public async getAllOpenRequests(): Promise<ResponseDto<PurchaseRequestResponseDto[] | null>> {
-  return ResponseDto.ReturnResult(() => this.purchaseRequestService.getAllOpenRequests());
+  /**
+   * Get all open purchase requests (authenticated users)
+   */
+  @Get("open")
+  public async getAllOpenRequests(
+    @Request() req: ExpressRequest
+  ): Promise<ResponseDto<PurchaseRequestResponseDto[] | null>> {
+    if (!req.user) {
+      throw new UserFriendlyException("Authentication required", 401);
+    }
+    return ResponseDto.ReturnResult(() => this.purchaseRequestService.getAllOpenRequests());
+  }
 }
-
-}
-  

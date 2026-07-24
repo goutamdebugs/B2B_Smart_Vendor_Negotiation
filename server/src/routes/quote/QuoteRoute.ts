@@ -31,12 +31,11 @@ export class QuoteRoute {
   }
 
   private setupGetQuotesForPRRoute(): void {
-    // getQuotesForPR expects the purchaseRequestId from URL
     this.router.get(
       "/purchase-request/:purchaseRequestId",
       authenticate,
       asyncHandler(async (req, res, next) =>
-        this.controller.getQuotesForPR(Number(req.params.purchaseRequestId)),
+        this.controller.getQuotesForPR(req, Number(req.params.purchaseRequestId)),
       ),
     );
   }
