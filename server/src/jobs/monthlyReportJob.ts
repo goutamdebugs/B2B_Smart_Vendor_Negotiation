@@ -76,7 +76,7 @@ export class MonthlyReportJob {
 
     console.log(`
 Job Summary
-------------------------------
+
 Reports Generated : ${generateResult.success}/${generateResult.total}
 Emails Sent       : ${sentCount}
 Failed            : ${failCount}
@@ -86,6 +86,5 @@ Completed At      : ${new Date().toLocaleString()}
   }
 }
 
-// Start the cron job
 const job = new MonthlyReportJob();
 job.start();

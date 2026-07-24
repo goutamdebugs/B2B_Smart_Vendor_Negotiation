@@ -165,4 +165,34 @@ export class ReportController extends Controller {
       this.reportService.generateReportsForAllVendors(year, month)
     );
   }
+
+@Get("download-pdf")
+public async downloadPDF(
+  @Request() req: ExpressRequest,
+  @Query() year?: number,
+  @Query() month?: number
+): Promise<any> {
+  const vendorId = req.user?.id;
+  
+  if (!vendorId) {
+    throw new UserFriendlyException("Vendor not authenticated", 401);
+  }
+
+  // ✅ Report Generate করুন
+  const report = await this.reportService.generateMonthlyReport(vendorId, year!, month!);
+  
+  // ✅ PDF Generate করুন
+  const pdfBuffer = await this.reportService.generatePDF(report);
+  
+  // ✅ PDF Response পাঠান
+  return {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': `attachment; filename=report-${year}-${month}.pdf`
+    },
+    body: pdfBuffer
+  };
 }
+}
+

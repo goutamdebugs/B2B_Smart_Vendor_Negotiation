@@ -1,7 +1,5 @@
 import { Sequelize } from "sequelize-typescript";
 import dotenv from "dotenv";
-
-// 1. Import all models from ../db/models
 import Company from "../db/models/Company";
 import Category from "../db/models/Category";
 import Vendor from "../db/models/Vendor";
@@ -19,7 +17,7 @@ import RefreshToken from "../db/models/RefreshToken";
 import AuditLog from "../db/models/AuditLog";
 import Payment from "../db/models/Payment";
 import VendorSalesReport from "../db/models/VendorSalesReport";
-
+import logger from '../utils/logger';
 dotenv.config();
 
 const {
@@ -59,16 +57,16 @@ const sequelize = new Sequelize({
     Vendor,
     AuditLog,
 
-    // --- Tables depending on Base Tables ---
-    Buyer,                   // Depends on Company
-    VendorCategory,          // Junction: Depends on Vendor & Category
+   
+    Buyer,                  
+    VendorCategory,          
     
     // --- Core Business Flow ---
     PurchaseRequest,         // Depends on Buyer
-    PurchaseRequestCategory, // Junction: Depends on PurchaseRequest & Category
-    Quote,                   // Depends on PurchaseRequest & Vendor
+    PurchaseRequestCategory, 
+    Quote,                   
     Order,    
-    Payment,               // Depends on Quote
+    Payment,              
 
     // --- Chat / Negotiation ---
     NegotiationRoom,         // Depends on Quote

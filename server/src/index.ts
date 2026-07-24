@@ -13,8 +13,9 @@ import sequelize from "./config/database";
 import http from "http";
 import { initSocket } from "./socket/socketManager";
 import { webhookRouter } from "./routes/payment/PaymentWebhook";
+import crypto from 'crypto';
+import logger from "./utils/logger";
 // import './jobs/monthlyReportJob'
-
 
 
 const app = express();
@@ -42,6 +43,15 @@ const corsOptions: cors.CorsOptions = {
 };
 
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+// Request Tracking Middleware
+app.use((req: any, res, next) => {
+  req.startTime = Date.now();
+  req.traceId = crypto.randomUUID();
+
+  res.setHeader("X-Trace-ID", req.traceId);
+
+  next();
+});
 
 // 3. Apply CORS middleware
 app.use(cors(corsOptions));
@@ -95,20 +105,24 @@ const PORT = process.env.PORT;
 
 async function bootstrap() {
   try {
+  
     await sequelize.authenticate();
-    console.log("Database connected successfully.");
-
-    await sequelize.sync({ alter: true });
-    console.log("Database synchronized successfully.");
-
-    sequelize.sync();
+    logger.info('Database connected successfully.');
 
     server.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
-      console.log(`Swagger docs: http://localhost:${PORT}/docs-swagger`);
+      logger.info(`Server running on port ${PORT}`);
+      logger.info(`Swagger docs: http://localhost:${PORT}/docs-swagger`);
     });
-  } catch (error) {
-    console.error("Unable to connect to the database:", error);
+
+  } catch (error: any) {
+    
+    logger.error('Database connection failed on startup', { 
+      error: {
+        name: error.name || 'Error',
+        message: error.message,
+        stack: error.stack
+      }
+    });
     process.exit(1);
   }
 }

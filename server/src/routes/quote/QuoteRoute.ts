@@ -20,7 +20,7 @@ export class QuoteRoute {
   }
 
   private setupSubmitQuoteRoute(): void {
-    // submitQuote expects the Express request (for vendor info) and the body
+
     this.router.post(
       "/",
       authenticate,

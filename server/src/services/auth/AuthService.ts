@@ -81,12 +81,10 @@ export class AuthService {
       throw new UserFriendlyException("Invalid or expired refresh token", 401);
     }
 
-    // Revoke old token
+  
     await this.refreshTokenRepo.revokeToken(refreshToken);
-
-    // Issue new tokens
     const payload = { id: stored.userId, userType: stored.userType };
-    // get email from buyer/vendor repo if needed for access token; we can query
+    
     let email = "";
     if (stored.userType === "buyer") {
       const buyer = await this.buyerRepo.findById(stored.userId);

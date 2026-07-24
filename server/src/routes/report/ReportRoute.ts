@@ -18,11 +18,10 @@ export class ReportRoute {
     this.setupGetSummaryRoute();
     this.setupGenerateReportRoute();
     this.setupGenerateAllReportsRoute();
+    this.setupDownloadPdfRoute();
   }
 
-  /**
-   * GET /reports/latest - Get latest report for logged-in vendor
-   */
+ 
   private setupGetLatestRoute(): void {
     this.router.get(
       "/latest",
@@ -33,9 +32,7 @@ export class ReportRoute {
     );
   }
 
-  /**
-   * GET /reports/monthly?year=2026&month=8 - Get monthly report
-   */
+
   private setupGetMonthlyRoute(): void {
     this.router.get(
       "/monthly",
@@ -50,9 +47,7 @@ export class ReportRoute {
     );
   }
 
-  /**
-   * GET /reports/custom?fromDate=2026-01-01&toDate=2026-07-31 - Get custom date range report
-   */
+
   private setupGetCustomRoute(): void {
     this.router.get(
       "/custom",
@@ -67,9 +62,7 @@ export class ReportRoute {
     );
   }
 
-  /**
-   * GET /reports/summary - Get report summary for vendor dashboard
-   */
+
   private setupGetSummaryRoute(): void {
     this.router.get(
       "/summary",
@@ -80,9 +73,7 @@ export class ReportRoute {
     );
   }
 
-  /**
-   * POST /reports/generate?year=2026&month=8 - Generate report for logged-in vendor
-   */
+ 
   private setupGenerateReportRoute(): void {
     this.router.post(
       "/generate",
@@ -97,9 +88,7 @@ export class ReportRoute {
     );
   }
 
-  /**
-   * POST /reports/generate-all?year=2026&month=8 - Generate reports for all vendors (Admin only)
-   */
+ 
   private setupGenerateAllReportsRoute(): void {
     this.router.post(
       "/generate-all",
@@ -113,4 +102,32 @@ export class ReportRoute {
       )
     );
   }
+  // src/routes/report/ReportRoute.ts
+
+// src/routes/report/ReportRoute.ts
+
+private setupDownloadPdfRoute(): void {
+  this.router.get(
+    "/download-pdf",
+    authenticate,
+    asyncHandler(async (req, res) => {
+      const result = await this.controller.downloadPDF(
+        req,
+        Number(req.query.year),
+        Number(req.query.month)
+      );
+      
+      
+      if (!result || !result.body) {
+        throw new Error("PDF generation failed");
+      }
+      
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('Content-Disposition', `attachment; filename=report-${req.query.year}-${req.query.month}.pdf`);
+      res.send(result.body);
+    })
+  );
 }
+}
+
+

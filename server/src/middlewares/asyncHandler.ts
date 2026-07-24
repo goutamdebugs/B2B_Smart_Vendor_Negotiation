@@ -1,4 +1,3 @@
-// src/middlewares/asyncHandler.ts
 import { Request, Response, NextFunction } from "express";
 import { ResponseDto } from "../dtos/common/ResponseDto";
 
@@ -27,20 +26,7 @@ export const asyncHandler = (fn: (...args: any[]) => Promise<any>) => {
       return res.status(statusCode).json(responseDto);
 
     } catch (error: any) {
-      if (res.headersSent) {
-        return next(error);
-      }
-
-      const statusCode = error.statusCode || error.status || 500;
-      const message = error.message || "Internal Server Error";
-
-    
-      return res.status(statusCode).json({
-        Success: false,
-        Message: message,
-        StatusCode: statusCode,
-        Result: null,
-      });
+     next(error);
     }
   };
 };

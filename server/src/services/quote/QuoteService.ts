@@ -89,6 +89,9 @@ export class QuoteService {
     purchaseRequestId: number
   ): Promise<QuoteResponseDto[]> {
     const quotes = await this.quoteRepo.findByPurchaseRequestId(purchaseRequestId);
+    
+    
+    
     return mapper.mapArray(quotes, Quote, QuoteResponseDto);
   }
 
