@@ -29,7 +29,6 @@
 
 // ebv
 // evkjebvejkv
-<<<<<<< HEAD
-// dlevn ////new line 
-=======
->>>>>>> features-documents-task/dev/#119072/create_doc_after_delivery_the_order
+
+
+/////new new new    all new 
