@@ -1,0 +1,35 @@
+config:
+  target: "http://localhost:5000/api" 
+  payload:
+    path: "../data/users.csv"
+    fields:
+      - "email"
+      - "password"
+    order: sequence 
+  phases:
+    - duration: 30       
+      arrivalRate: 5    
+      name: "Warm Up Phase"
+    
+    - duration: 60       
+      arrivalRate: 50    
+      name: "High Load Phase"
+
+scenarios:
+  - name: "User login and fetch profile"
+    flow:
+  
+      - post:
+          url: "/auth/login"
+          json:
+            email: "{{ email }}"       
+            password: "{{ password }}" 
+          capture:
+            - json: "$.data.token"    
+              as: "authToken"         
+
+      
+      - get:
+          url: "/users/profile"
+          headers:
+            Authorization: "Bearer {{ authToken }}"    

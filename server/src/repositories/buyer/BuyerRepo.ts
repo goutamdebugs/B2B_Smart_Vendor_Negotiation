@@ -1,4 +1,3 @@
-// src/repositories/buyer/BuyerRepo.ts
 import { BaseRepo } from "../../repositories/BaseRepo";
 import Buyer from "../../db/models/Buyer";
 

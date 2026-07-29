@@ -1,5 +1,4 @@
-// src/repositories/order/OrderRepo.ts
-import { BaseRepo } from "../../repositories/BaseRepo";
+import { BaseRepo } from "../../repositories/BaseRepo"
 import Order from "../../db/models/Order";
 import { Transaction } from "sequelize";
 export class OrderRepo extends BaseRepo<Order> {

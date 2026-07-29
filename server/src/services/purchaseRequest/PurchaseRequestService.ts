@@ -74,8 +74,6 @@ async create(
 
     
     await transaction.commit();
-
-    // Emit socket event (vendors can be notified in real-time)
     eventEmitter.emit(EVENTS.PURCHASE_REQUEST_CREATED, {
       purchaseRequestId: purchaseRequest.id,
       vendorIds: vendors.map((v) => v.id),

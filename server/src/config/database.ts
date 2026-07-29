@@ -17,7 +17,6 @@ import RefreshToken from "../db/models/RefreshToken";
 import AuditLog from "../db/models/AuditLog";
 import Payment from "../db/models/Payment";
 import VendorSalesReport from "../db/models/VendorSalesReport";
-import logger from '../utils/logger';
 dotenv.config();
 
 const {
@@ -49,7 +48,7 @@ const sequelize = new Sequelize({
   dialect: "postgres",
   logging: false,
 
-  // 2. Order of models (Parents first, then children, then junctions)
+
   models: [
     // --- Independent / Base Tables ---
     Company,

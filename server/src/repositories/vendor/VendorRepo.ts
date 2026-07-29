@@ -1,4 +1,3 @@
-// src/repositories/vendor/VendorRepo.ts
 import { BaseRepo } from "../../repositories/BaseRepo";
 import Vendor from "../../db/models/Vendor";
 
@@ -18,7 +17,6 @@ export class VendorRepo extends BaseRepo<Vendor> {
   }
 
   async findVendorsByCategoryIds(categoryIds: number[]): Promise<Vendor[]> {
-    // Using many-to-many junction table
     return this.model.findAll({
       include: [
         {

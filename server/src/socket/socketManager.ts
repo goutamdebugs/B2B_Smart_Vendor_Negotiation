@@ -1,4 +1,3 @@
-// src/socket/SocketManager.ts
 import { Server as SocketIOServer, Socket } from "socket.io";
 import { Server as HttpServer } from "http";
 import { verifyAccessToken } from "../utils/jwt";
@@ -98,8 +97,6 @@ io = new SocketIOServer(server, {
       console.log(`[Socket] User disconnected: ${user.userType}:${user.id}`);
     });
   });
-
-  // 5. Initialize the Event Bridge
   setupEventBridge();
 };
 

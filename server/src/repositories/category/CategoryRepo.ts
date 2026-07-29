@@ -1,4 +1,3 @@
-// src/repositories/category/CategoryRepo.ts
 import { BaseRepo } from "../../repositories/BaseRepo";
 import Category from "../../db/models/Category";
 

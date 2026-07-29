@@ -173,18 +173,11 @@ public async downloadPDF(
   @Query() month?: number
 ): Promise<any> {
   const vendorId = req.user?.id;
-  
   if (!vendorId) {
     throw new UserFriendlyException("Vendor not authenticated", 401);
   }
-
-  // ✅ Report Generate করুন
   const report = await this.reportService.generateMonthlyReport(vendorId, year!, month!);
-  
-  // ✅ PDF Generate করুন
   const pdfBuffer = await this.reportService.generatePDF(report);
-  
-  // ✅ PDF Response পাঠান
   return {
     status: 200,
     headers: {

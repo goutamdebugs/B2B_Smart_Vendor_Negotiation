@@ -1,4 +1,3 @@
-// src/repositories/quote/QuoteRepo.ts
 import { BaseRepo } from "../../repositories/BaseRepo";
 import Quote from "../../db/models/Quote";
 import { Transaction } from "sequelize";

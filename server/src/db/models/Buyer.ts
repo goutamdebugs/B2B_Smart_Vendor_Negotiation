@@ -1,4 +1,3 @@
-// db/models/Buyer.ts
 import { AutoMap } from "@automapper/classes";
 import {
   Table, Column, DataType, Model, ForeignKey, BelongsTo
