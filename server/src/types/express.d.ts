@@ -1,5 +1,6 @@
 import { Request } from "express";
-
+// try global 
+//use for merge conflict
 declare global {
   namespace Express {
     interface Request {
