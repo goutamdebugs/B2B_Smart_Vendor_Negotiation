@@ -1,6 +1,7 @@
 import {
-  Controller, Get, Post, Route, Tags, Security, Path
+  Controller, Get, Post, Route, Tags, Security, Path, Request
 } from "tsoa";
+import { Request as ExpressRequest } from "express";
 import { OrderService } from "../../services/order/OrderService";
 import { OrderResponseDto } from "../../dtos/order/OrderResponseDto";
 import { ResponseDto } from "../../dtos/common/ResponseDto";
@@ -32,4 +33,12 @@ export class OrderController extends Controller {
   // ): Promise<ResponseDto<OrderResponseDto | null>> {
   //   return ResponseDto.ReturnResult(() => this.orderService.createOrderFromQuote(quoteId));
   // }
+
+ @Get("my-orders")
+public async getMyOrders(
+  @Request() req: ExpressRequest
+): Promise<OrderResponseDto[]> {
+  const buyerId = (req as any).user.id;
+  return this.orderService.findMyOrders(buyerId);
+}
 }

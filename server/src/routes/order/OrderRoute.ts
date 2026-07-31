@@ -12,10 +12,18 @@ export class OrderRoute {
   }
 
   private initializeRoutes(): void {
+    this.setupGetMyOrdersRoute();
     this.setupGetOrderRoute();
     // this.setupGenerateOrderRoute();
+    
   }
-
+private setupGetMyOrdersRoute(): void {
+  this.router.get(
+    "/my-orders",
+    authenticate,
+    asyncHandler(async (req, res) => this.controller.getMyOrders(req))
+  );
+}
   private setupGetOrderRoute(): void {
     // getOrder expects the orderId from URL
     this.router.get(
@@ -37,4 +45,7 @@ export class OrderRoute {
   //     )
   //   );
   // }
+
+
+  
 }

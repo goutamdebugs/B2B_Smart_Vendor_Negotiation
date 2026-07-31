@@ -24,4 +24,12 @@ export class OrderRepo extends BaseRepo<Order> {
   async updateStatus(id: number, status: string, transaction?: Transaction): Promise<void> {
     await this.model.update({ status: status as any }, { where: { id }, transaction });
   }
+
+  async findByBuyerId(buyerId: number): Promise<Order[]> {
+  return this.model.findAll({
+    where: { buyerId },
+    order: [["createdAt", "DESC"]],
+    include: ['quote','buyer','vendor'] 
+  });
+}
 }

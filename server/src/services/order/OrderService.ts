@@ -95,5 +95,10 @@ export class OrderService {
     if (!order) throw new UserFriendlyException("Order not found", 404);
     return mapper.map(order, Order, OrderResponseDto);
   }
+
+ async findMyOrders(buyerId: number): Promise<OrderResponseDto[]> {
+  const orders = await this.orderRepo.findByBuyerId(buyerId);
+  return mapper.mapArray(orders, Order, OrderResponseDto);
+}
   
 }

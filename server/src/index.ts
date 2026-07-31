@@ -12,11 +12,9 @@ import { errorHandler } from "./middlewares/errorHandler";
 import sequelize from "./config/database";
 import http from "http";
 import { initSocket } from "./socket/socketManager";
-import { webhookRouter } from "./routes/payment/PaymentWebhook";
-import crypto from 'crypto';
+import crypto from "crypto";
 import logger from "./utils/logger";
 // import './jobs/monthlyReportJob'
-
 
 const app = express();
 const server = http.createServer(app);
@@ -43,6 +41,7 @@ const corsOptions: cors.CorsOptions = {
 };
 
 app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+
 // Request Tracking Middleware
 app.use((req: any, res, next) => {
   req.startTime = Date.now();
@@ -64,10 +63,16 @@ app.use(compression());
 // Body Parsing & Cookies
 // ---------------------------------------------------------------------------
 
-app.use("/api/webhooks/stripe", webhookRouter);
+// Conditionally apply express.json() to everything EXCEPT the webhook route.
+// This preserves the raw Buffer for Stripe signature verification inside the WebhookRoute.
+app.use((req, res, next) => {
+  if (req.originalUrl.includes("/webhook")) {
+    next();
+  } else {
+    express.json()(req, res, next);
+  }
+});
 
-// ------------------------------------------------------
-app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
@@ -85,7 +90,7 @@ const swaggerCustomOptions = {
 app.use(
   "/docs-swagger",
   swaggerUi.serve,
-  swaggerUi.setup(swaggerDocument, swaggerCustomOptions),
+  swaggerUi.setup(swaggerDocument, swaggerCustomOptions)
 );
 
 // ---------------------------------------------------------------------------
@@ -105,23 +110,21 @@ const PORT = process.env.PORT;
 
 async function bootstrap() {
   try {
-  
     await sequelize.authenticate();
-    logger.info('Database connected successfully.');
-
+    logger.info("Database connected successfully.");
+    // await sequelize.sync({ alter: true });
+    // logger.info("Database models synchronized.");
     server.listen(PORT, () => {
       logger.info(`Server running on port ${PORT}`);
       logger.info(`Swagger docs: http://localhost:${PORT}/docs-swagger`);
     });
-
   } catch (error: any) {
-    
-    logger.error('Database connection failed on startup', { 
+    logger.error("Database connection failed on startup", {
       error: {
-        name: error.name || 'Error',
+        name: error.name || "Error",
         message: error.message,
-        stack: error.stack
-      }
+        stack: error.stack,
+      },
     });
     process.exit(1);
   }

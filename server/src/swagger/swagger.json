@@ -745,6 +745,43 @@
 				"type": "object",
 				"additionalProperties": false
 			},
+			"NonNullable_IPaymentAttributes-at-status_": {
+				"allOf": [
+					{
+						"type": "string",
+						"enum": [
+							"pending",
+							"processing",
+							"succeeded",
+							"failed",
+							"refunded"
+						]
+					},
+					{
+						"properties": {},
+						"type": "object"
+					}
+				],
+				"description": "Exclude null and undefined from T"
+			},
+			"NonNullable_IPaymentAttributes-at-refundStatus_": {
+				"allOf": [
+					{
+						"type": "string",
+						"enum": [
+							"none",
+							"pending",
+							"succeeded",
+							"failed"
+						]
+					},
+					{
+						"properties": {},
+						"type": "object"
+					}
+				],
+				"description": "Exclude null and undefined from T"
+			},
 			"PaymentResponseDto": {
 				"properties": {
 					"id": {
@@ -771,26 +808,37 @@
 						"type": "string"
 					},
 					"status": {
-						"type": "string"
+						"$ref": "#/components/schemas/NonNullable_IPaymentAttributes-at-status_"
 					},
 					"stripePaymentIntentId": {
 						"type": "string"
 					},
-					"clientSecret": {
+					"stripeSessionId": {
+						"type": "string"
+					},
+					"paymentMethod": {
 						"type": "string"
 					},
 					"receiptUrl": {
 						"type": "string"
 					},
+					"checkoutUrl": {
+						"type": "string"
+					},
+					"refundId": {
+						"type": "string"
+					},
+					"refundStatus": {
+						"$ref": "#/components/schemas/NonNullable_IPaymentAttributes-at-refundStatus_"
+					},
+					"refundAmount": {
+						"type": "number",
+						"format": "double"
+					},
 					"createdAt": {
-						"type": "string",
-						"format": "date-time"
+						"type": "string"
 					},
 					"updatedAt": {
-						"type": "string",
-						"format": "date-time"
-					},
-					"checkoutUrl": {
 						"type": "string"
 					}
 				},
@@ -818,6 +866,19 @@
 				"required": [
 					"orderId"
 				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"RefundPaymentDto": {
+				"properties": {
+					"amount": {
+						"type": "number",
+						"format": "double"
+					},
+					"reason": {
+						"type": "string"
+					}
+				},
 				"type": "object",
 				"additionalProperties": false
 			},
@@ -1188,115 +1249,6 @@
 					"Result": {
 						"items": {
 							"$ref": "#/components/schemas/MessageResponseDto"
-						},
-						"type": "array",
-						"nullable": true
-					},
-					"Success": {
-						"type": "boolean"
-					},
-					"TargetUrl": {
-						"type": "string",
-						"nullable": true
-					},
-					"UnAuthorizedRequest": {
-						"type": "boolean"
-					},
-					"StatusCode": {
-						"type": "number",
-						"format": "double"
-					},
-					"LogError": {}
-				},
-				"required": [
-					"Error",
-					"Success",
-					"UnAuthorizedRequest"
-				],
-				"type": "object",
-				"additionalProperties": false
-			},
-			"DocumentResponseDto": {
-				"properties": {
-					"id": {
-						"type": "number",
-						"format": "double"
-					},
-					"quoteId": {
-						"type": "number",
-						"format": "double"
-					},
-					"fileName": {
-						"type": "string"
-					},
-					"filePath": {
-						"type": "string"
-					},
-					"uploadedByType": {
-						"type": "string"
-					},
-					"uploadedById": {
-						"type": "number",
-						"format": "double"
-					},
-					"createdAt": {
-						"type": "string",
-						"format": "date-time"
-					}
-				},
-				"required": [
-					"id",
-					"quoteId",
-					"fileName",
-					"filePath",
-					"uploadedByType",
-					"uploadedById",
-					"createdAt"
-				],
-				"type": "object",
-				"additionalProperties": false
-			},
-			"ResponseDto_DocumentResponseDto-or-null_": {
-				"properties": {
-					"Error": {},
-					"Result": {
-						"allOf": [
-							{
-								"$ref": "#/components/schemas/DocumentResponseDto"
-							}
-						],
-						"nullable": true
-					},
-					"Success": {
-						"type": "boolean"
-					},
-					"TargetUrl": {
-						"type": "string",
-						"nullable": true
-					},
-					"UnAuthorizedRequest": {
-						"type": "boolean"
-					},
-					"StatusCode": {
-						"type": "number",
-						"format": "double"
-					},
-					"LogError": {}
-				},
-				"required": [
-					"Error",
-					"Success",
-					"UnAuthorizedRequest"
-				],
-				"type": "object",
-				"additionalProperties": false
-			},
-			"ResponseDto_DocumentResponseDto-Array-or-null_": {
-				"properties": {
-					"Error": {},
-					"Result": {
-						"items": {
-							"$ref": "#/components/schemas/DocumentResponseDto"
 						},
 						"type": "array",
 						"nullable": true
@@ -2405,6 +2357,52 @@
 				]
 			}
 		},
+		"/payments/order/{orderId}/refund": {
+			"post": {
+				"operationId": "RefundPayment",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PaymentResponseDto"
+								}
+							}
+						}
+					}
+				},
+				"tags": [
+					"Payment"
+				],
+				"security": [
+					{
+						"jwt": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "orderId",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/RefundPaymentDto"
+							}
+						}
+					}
+				}
+			}
+		},
 		"/orders/{orderId}": {
 			"get": {
 				"operationId": "GetOrder",
@@ -2684,97 +2682,6 @@
 					{
 						"in": "path",
 						"name": "roomId",
-						"required": true,
-						"schema": {
-							"format": "double",
-							"type": "number"
-						}
-					}
-				]
-			}
-		},
-		"/documents": {
-			"post": {
-				"operationId": "UploadDocument",
-				"responses": {
-					"200": {
-						"description": "Ok",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/ResponseDto_DocumentResponseDto-or-null_"
-								}
-							}
-						}
-					}
-				},
-				"description": "Upload a document reference (file upload handled via multer middleware; here we save metadata)",
-				"tags": [
-					"Document"
-				],
-				"security": [
-					{
-						"jwt": []
-					}
-				],
-				"parameters": [],
-				"requestBody": {
-					"required": true,
-					"content": {
-						"application/json": {
-							"schema": {
-								"properties": {
-									"filePath": {
-										"type": "string"
-									},
-									"fileName": {
-										"type": "string"
-									},
-									"quoteId": {
-										"type": "number",
-										"format": "double"
-									}
-								},
-								"required": [
-									"filePath",
-									"fileName",
-									"quoteId"
-								],
-								"type": "object"
-							}
-						}
-					}
-				}
-			}
-		},
-		"/documents/quote/{quoteId}": {
-			"get": {
-				"operationId": "GetByQuote",
-				"responses": {
-					"200": {
-						"description": "Ok",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/ResponseDto_DocumentResponseDto-Array-or-null_"
-								}
-							}
-						}
-					}
-				},
-				"description": "Get documents for a quote",
-				"tags": [
-					"Document"
-				],
-				"security": [
-					{
-						"jwt": []
-					}
-				],
-				"parameters": [
-					{
-						"in": "path",
-						"name": "quoteId",
 						"required": true,
 						"schema": {
 							"format": "double",

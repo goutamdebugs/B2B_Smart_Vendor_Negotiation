@@ -11,9 +11,8 @@ import NegotiationRoom from "../db/models/NegotiationRoom";
 import NegotiationMessage from "../db/models/NegotiationMessage";
 import Order from "../db/models/Order";
 import Notification from "../db/models/Notification";
-import Document from "../db/models/Document";
+// import Document from "../db/models/Document";
 import Company from "../db/models/Company";
-
 
 // Import all DTOs centrally
 import { BuyerResponseDto } from "../dtos/buyer/BuyerResponseDto";
@@ -27,9 +26,9 @@ import { NegotiationRoomResponseDto } from "../dtos/negotiation/NegotiationRoomR
 import { MessageResponseDto } from "../dtos/negotiation/MessageResponseDto";
 import { OrderResponseDto } from "../dtos/order/OrderResponseDto";
 import { NotificationResponseDto } from "../dtos/notification/NotificationResponseDto";
-import { DocumentResponseDto } from "../dtos/document/DocumentResponseDto";
+// import { DocumentResponseDto } from "../dtos/document/DocumentResponseDto";
 import { CompanyResponseDto } from "../dtos/company/CompanyResponseDto";
-import { UpdateVendorCategoriesDto } from "../dtos/vendor/UpdateVendorCategoriesDto";
+// import { UpdateVendorCategoriesDto } from "../dtos/vendor/UpdateVendorCategoriesDto";
 import Payment from "../db/models/Payment";
 import { PaymentResponseDto } from "../dtos/payment/PaymentResponseDto";
 import VendorSalesReport from "../db/models/VendorSalesReport";
@@ -45,7 +44,7 @@ createMap(mapper, Buyer, BuyerResponseDto);
 createMap(mapper, Category, CategoryResponseDto);
 createMap(mapper, NegotiationMessage, MessageResponseDto);
 createMap(mapper, Notification, NotificationResponseDto);
-createMap(mapper, Document, DocumentResponseDto);
+// createMap(mapper, Document, DocumentResponseDto);
 createMap(mapper, Company, CompanyResponseDto);
 
 // --- Complex Mappings (with nested relations) ---
@@ -116,34 +115,40 @@ createMap(
   )
 );
 
-
 createMap(
-    mapper,
-    Vendor,
-    VendorResponseDto,
-    forMember(
-      (dest) => dest.categories,
-      mapFrom((src) => 
-        src.categories 
-          ? mapper.mapArray(src.categories, Category, CategoryResponseDto)
-          : []
-      )
+  mapper,
+  Vendor,
+  VendorResponseDto,
+  forMember(
+    (dest) => dest.categories,
+    mapFrom((src) => 
+      src.categories 
+        ? mapper.mapArray(src.categories, Category, CategoryResponseDto)
+        : []
     )
-  );
+  )
+);
 
-
-
- 
-  createMap(
+// Payment Mappings
+createMap(
   mapper,
   Payment,
   PaymentResponseDto,
   forMember(
     (dest) => dest.checkoutUrl,
     mapFrom((src) => (src as any).checkoutUrl || undefined)
+  ),
+  forMember(
+    (dest) => dest.createdAt,
+    mapFrom((src) => src.createdAt?.toISOString())
+  ),
+  forMember(
+    (dest) => dest.updatedAt,
+    mapFrom((src) => src.updatedAt?.toISOString())
   )
 );
 
+// Vendor Sales Report Mappings
 createMap(
   mapper,
   VendorSalesReport,
@@ -156,9 +161,5 @@ createMap(
   forMember(
     (dest) => dest.vendorName,
     mapFrom((src) => src.vendor?.contactPerson || src.vendor?.companyName || '')
-  ), forMember(
-    (dest) => dest.vendorName,
-    mapFrom((src) => src.vendor?.contactPerson || src.vendor?.companyName || '')
-  ),
-
+  )
 );

@@ -1,4 +1,6 @@
 import express from "express";
+
+// Existing domain routes
 import { AuthRoute } from "./auth/AuthRoute";
 import { BuyerRoute } from "./buyer/BuyerRoute";
 import { VendorRoute } from "./vendor/VendorRoute";
@@ -10,14 +12,26 @@ import { NegotiationRoute } from "./negotiation/NegotiationRoute";
 import { NotificationRoute } from "./notification/NotificationRoute";
 import { OrderRoute } from "./order/OrderRoute";
 import { ReportRoute } from "./report/ReportRoute";
-// import { DocumentRoute } from "./document/DocumentRoute";
-// import { AuditRoute } from "./audit/AuditRoute";
 
-import { PaymentRoute } from "./payment/PaymentRoute";
+// Payment dependencies (Strict Constructor Dependency Injection)
+import { PaymentRepo } from "../repositories/payment/PaymentRepo";
+import { OrderRepo } from "../repositories/order/OrderRepo";
+import { PaymentService } from "../services/payment/PaymentService";
+import { PaymentController } from "../controllers/payment/PaymentController";
+import { PaymentRoute } from "../routes/payment/PaymentRoute";
+import { WebhookRoute } from "../routes/payment/PaymentWebhook";
 
+// ===== DI Registration : Payment ===== //
+const paymentRepo = new PaymentRepo();
+const orderRepo = new OrderRepo();
+const paymentService = new PaymentService(paymentRepo, orderRepo);
+const paymentController = new PaymentController(paymentService);
+const paymentRouter = new PaymentRoute(paymentController);
+const webhookRouter = new WebhookRoute(paymentService);
 
 const router = express.Router();
 
+// Mount Routes
 router.use("/auth", new AuthRoute().router);
 router.use("/buyer", new BuyerRoute().router);
 router.use("/vendor", new VendorRoute().router);
@@ -28,8 +42,10 @@ router.use("/quotes", new QuoteRoute().router);
 router.use("/negotiations", new NegotiationRoute().router);
 router.use("/notifications", new NotificationRoute().router);
 router.use("/orders", new OrderRoute().router);
-router.use("/reports",new ReportRoute().router)
-// router.use("/documents", new DocumentRoute().router);
-// router.use("/audit-logs", new AuditRoute().router);
-router.use("/payments", new PaymentRoute().router)
+router.use("/reports", new ReportRoute().router);
+
+// Mount Payment & Webhook Routes
+router.use("/payments", paymentRouter.router);
+router.use("/webhook", webhookRouter.router);
+
 export default router;
