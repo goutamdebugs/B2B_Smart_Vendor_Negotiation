@@ -63,14 +63,7 @@ async create(
     }
 
     // Audit log
-    await this.auditLogService.log({
-      entityType: "PurchaseRequest",
-      entityId: purchaseRequest.id,
-      action: "created",
-      performedByType: "buyer",
-      performedById: buyerId,
-      changes: dto,
-    });
+   
 
     
     await transaction.commit();

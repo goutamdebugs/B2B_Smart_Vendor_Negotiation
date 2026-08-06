@@ -20,7 +20,7 @@ export const authenticate = (req: Request, res: Response, next: NextFunction) =>
       email: decoded.email,
       userType: decoded.userType
     };
-    console.log(decoded)
+    // console.log(decoded)
 
     next();
   } catch (error: any) {
@@ -30,3 +30,5 @@ export const authenticate = (req: Request, res: Response, next: NextFunction) =>
     next(error);
   }
 };
+
+console.log(authenticate)

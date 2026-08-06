@@ -112,7 +112,7 @@ async function bootstrap() {
   try {
     await sequelize.authenticate();
     logger.info("Database connected successfully.");
-    // await sequelize.sync({ alter: true });
+    await sequelize.sync({ alter: true });
     // logger.info("Database models synchronized.");
     server.listen(PORT, () => {
       logger.info(`Server running on port ${PORT}`);

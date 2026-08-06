@@ -1,5 +1,5 @@
 import express from "express";
-
+const router = express.Router();
 // Existing domain routes
 import { AuthRoute } from "./auth/AuthRoute";
 import { BuyerRoute } from "./buyer/BuyerRoute";
@@ -28,8 +28,9 @@ const paymentService = new PaymentService(paymentRepo, orderRepo);
 const paymentController = new PaymentController(paymentService);
 const paymentRouter = new PaymentRoute(paymentController);
 const webhookRouter = new WebhookRoute(paymentService);
+router.use("/payments", paymentRouter.router);
+router.use("/webhook", webhookRouter.router);
 
-const router = express.Router();
 
 // Mount Routes
 router.use("/auth", new AuthRoute().router);
@@ -45,7 +46,6 @@ router.use("/orders", new OrderRoute().router);
 router.use("/reports", new ReportRoute().router);
 
 // Mount Payment & Webhook Routes
-router.use("/payments", paymentRouter.router);
-router.use("/webhook", webhookRouter.router);
+
 
 export default router;
