@@ -2,7 +2,7 @@ import { AutoMap } from "@automapper/classes";
 import {
   Table, Column, DataType, Model, ForeignKey, BelongsTo
 } from "sequelize-typescript";
-import Company from "./Company";
+// import Company from "./Company";
 
 export interface IBuyerAttributes {
   companyId: number;
@@ -19,10 +19,10 @@ export default class Buyer extends Model<Buyer, IBuyerAttributes> {
   @Column({ type: DataType.INTEGER, autoIncrement: true, primaryKey: true })
   declare id: number;
 
-  @AutoMap(() => Number) // <-- Add explicit type
-  @ForeignKey(() => Company)
-  @Column({ type: DataType.INTEGER, allowNull: false })
-  declare companyId: number;
+  // @AutoMap(() => Number) // <-- Add explicit type
+  // @ForeignKey(() => Company)
+  // @Column({ type: DataType.INTEGER, allowNull: false })
+  // declare companyId: number;
 
   @AutoMap(() => String) // <-- Add explicit type
   @Column({ type: DataType.STRING, allowNull: false })
@@ -48,6 +48,6 @@ export default class Buyer extends Model<Buyer, IBuyerAttributes> {
 
   declare updatedAt: Date;
   declare deletedAt: Date;
-  @BelongsTo(() => Company)
-  declare company: Company;
+  // @BelongsTo(() => Company)
+  // declare company: Company;
 }

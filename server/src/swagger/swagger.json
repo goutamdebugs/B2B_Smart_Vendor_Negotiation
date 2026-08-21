@@ -389,10 +389,6 @@
 						"type": "number",
 						"format": "double"
 					},
-					"companyId": {
-						"type": "number",
-						"format": "double"
-					},
 					"firstName": {
 						"type": "string"
 					},
@@ -412,7 +408,6 @@
 				},
 				"required": [
 					"id",
-					"companyId",
 					"firstName",
 					"lastName",
 					"email",
@@ -1277,106 +1272,6 @@
 				"type": "object",
 				"additionalProperties": false
 			},
-			"CompanyResponseDto": {
-				"properties": {
-					"id": {
-						"type": "number",
-						"format": "double"
-					},
-					"name": {
-						"type": "string"
-					},
-					"address": {
-						"type": "string"
-					},
-					"contactEmail": {
-						"type": "string"
-					},
-					"phone": {
-						"type": "string"
-					},
-					"createdAt": {
-						"type": "string",
-						"format": "date-time"
-					}
-				},
-				"required": [
-					"id",
-					"name",
-					"createdAt"
-				],
-				"type": "object",
-				"additionalProperties": false
-			},
-			"ResponseDto_CompanyResponseDto-Array-or-null_": {
-				"properties": {
-					"Error": {},
-					"Result": {
-						"items": {
-							"$ref": "#/components/schemas/CompanyResponseDto"
-						},
-						"type": "array",
-						"nullable": true
-					},
-					"Success": {
-						"type": "boolean"
-					},
-					"TargetUrl": {
-						"type": "string",
-						"nullable": true
-					},
-					"UnAuthorizedRequest": {
-						"type": "boolean"
-					},
-					"StatusCode": {
-						"type": "number",
-						"format": "double"
-					},
-					"LogError": {}
-				},
-				"required": [
-					"Error",
-					"Success",
-					"UnAuthorizedRequest"
-				],
-				"type": "object",
-				"additionalProperties": false
-			},
-			"ResponseDto_CompanyResponseDto-or-null_": {
-				"properties": {
-					"Error": {},
-					"Result": {
-						"allOf": [
-							{
-								"$ref": "#/components/schemas/CompanyResponseDto"
-							}
-						],
-						"nullable": true
-					},
-					"Success": {
-						"type": "boolean"
-					},
-					"TargetUrl": {
-						"type": "string",
-						"nullable": true
-					},
-					"UnAuthorizedRequest": {
-						"type": "boolean"
-					},
-					"StatusCode": {
-						"type": "number",
-						"format": "double"
-					},
-					"LogError": {}
-				},
-				"required": [
-					"Error",
-					"Success",
-					"UnAuthorizedRequest"
-				],
-				"type": "object",
-				"additionalProperties": false
-			},
 			"ResponseDto_CategoryResponseDto-Array-or-null_": {
 				"properties": {
 					"Error": {},
@@ -1571,18 +1466,13 @@
 					},
 					"password": {
 						"type": "string"
-					},
-					"companyId": {
-						"type": "number",
-						"format": "double"
 					}
 				},
 				"required": [
 					"firstName",
 					"lastName",
 					"email",
-					"password",
-					"companyId"
+					"password"
 				],
 				"type": "object",
 				"additionalProperties": false
@@ -2712,68 +2602,6 @@
 					{
 						"in": "path",
 						"name": "roomId",
-						"required": true,
-						"schema": {
-							"format": "double",
-							"type": "number"
-						}
-					}
-				]
-			}
-		},
-		"/companies": {
-			"get": {
-				"operationId": "GetAll",
-				"responses": {
-					"200": {
-						"description": "Ok",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/ResponseDto_CompanyResponseDto-Array-or-null_"
-								}
-							}
-						}
-					}
-				},
-				"tags": [
-					"Company"
-				],
-				"security": [
-					{
-						"jwt": []
-					}
-				],
-				"parameters": []
-			}
-		},
-		"/companies/{id}": {
-			"get": {
-				"operationId": "GetById",
-				"responses": {
-					"200": {
-						"description": "Ok",
-						"content": {
-							"application/json": {
-								"schema": {
-									"$ref": "#/components/schemas/ResponseDto_CompanyResponseDto-or-null_"
-								}
-							}
-						}
-					}
-				},
-				"tags": [
-					"Company"
-				],
-				"security": [
-					{
-						"jwt": []
-					}
-				],
-				"parameters": [
-					{
-						"in": "path",
-						"name": "id",
 						"required": true,
 						"schema": {
 							"format": "double",

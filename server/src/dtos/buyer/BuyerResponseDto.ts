@@ -4,10 +4,6 @@ import { AutoMap } from "@automapper/classes";
 export class BuyerResponseDto {
   @AutoMap(() => Number)
   id!: number;
-
-  @AutoMap(() => Number)
-  companyId!: number;
-
   @AutoMap(() => String)
   firstName!: string;
 

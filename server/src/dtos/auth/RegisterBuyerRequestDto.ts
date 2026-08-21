@@ -12,7 +12,4 @@ export class RegisterBuyerRequestDto {
 
   @AutoMap()
   password!: string;
-
-  @AutoMap()
-  companyId!: number;
 }

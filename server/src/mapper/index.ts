@@ -12,7 +12,7 @@ import NegotiationMessage from "../db/models/NegotiationMessage";
 import Order from "../db/models/Order";
 import Notification from "../db/models/Notification";
 // import Document from "../db/models/Document";
-import Company from "../db/models/Company";
+
 
 // Import all DTOs centrally
 import { BuyerResponseDto } from "../dtos/buyer/BuyerResponseDto";
@@ -27,7 +27,7 @@ import { MessageResponseDto } from "../dtos/negotiation/MessageResponseDto";
 import { OrderResponseDto } from "../dtos/order/OrderResponseDto";
 import { NotificationResponseDto } from "../dtos/notification/NotificationResponseDto";
 // import { DocumentResponseDto } from "../dtos/document/DocumentResponseDto";
-import { CompanyResponseDto } from "../dtos/company/CompanyResponseDto";
+// import { CompanyResponseDto } from "../dtos/company/CompanyResponseDto";
 // import { UpdateVendorCategoriesDto } from "../dtos/vendor/UpdateVendorCategoriesDto";
 import Payment from "../db/models/Payment";
 import { PaymentResponseDto } from "../dtos/payment/PaymentResponseDto";
@@ -45,7 +45,7 @@ createMap(mapper, Category, CategoryResponseDto);
 createMap(mapper, NegotiationMessage, MessageResponseDto);
 createMap(mapper, Notification, NotificationResponseDto);
 // createMap(mapper, Document, DocumentResponseDto);
-createMap(mapper, Company, CompanyResponseDto);
+
 
 // --- Complex Mappings (with nested relations) ---
 

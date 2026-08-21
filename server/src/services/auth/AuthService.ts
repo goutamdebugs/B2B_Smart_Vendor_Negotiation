@@ -129,7 +129,6 @@ async registerBuyer(dto: RegisterBuyerRequestDto): Promise<BuyerResponseDto> {
     lastName: dto.lastName,
     email: dto.email,
     passwordHash,
-    companyId: dto.companyId,
     isActive: true,
   });
   return mapper.map(buyer, Buyer, BuyerResponseDto);

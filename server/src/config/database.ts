@@ -1,6 +1,6 @@
 import { Sequelize } from "sequelize-typescript";
 import dotenv from "dotenv";
-import Company from "../db/models/Company";
+// import Company from "../db/models/Company";
 import Category from "../db/models/Category";
 import Vendor from "../db/models/Vendor";
 import Buyer from "../db/models/Buyer";
@@ -51,7 +51,7 @@ const sequelize = new Sequelize({
 
   models: [
     // --- Independent / Base Tables ---
-    Company,
+    // Company,
     Category,
     Vendor,
     AuditLog,
