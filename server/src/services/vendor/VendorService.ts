@@ -15,6 +15,7 @@ export class VendorService {
   async getProfile(vendorId: number): Promise<VendorResponseDto> {
     const vendor = await this.vendorRepo.findByIdWithCategories(vendorId);
     if (!vendor) throw new UserFriendlyException("Vendor not found", 404);
+    console.log("----=======VENDOR=======---",vendor.toJSON())
     return mapper.map(vendor, Vendor, VendorResponseDto);
   }
 

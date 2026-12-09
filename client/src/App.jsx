@@ -1,60 +1,57 @@
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
-import { AuthProvider, AuthContext } from './context/AuthContext';
-import { useContext } from 'react';
-import Navbar from './components/Navbar';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import ProtectedRoute from './componants/ProtectedRoute';
+import DashboardLayout from './componants/layout/DashboardLayout';
 import Login from './pages/Login';
-import BuyerDashboard from './pages/buyer/Dashboard';
-import CreatePurchaseRequest from './pages/buyer/CreatePurchaseRequest';
-import QuoteComparison from './pages/buyer/QuoteComparison';
-import VendorDashboard from './pages/vendor/Dashboard';
-import SubmitQuote from './pages/vendor/SubmitQuote';
-import Chat from './pages/chat/Chat';
-import './index.css';
+import BuyerDashboard from './pages/buyers/BuyerDashboard';
+import VendorDashboard from './pages/vendors/VendorDashboard';
+import BuyerRequests from './pages/buyers/BuyerRequests';
+import CreatePurchaseRequest from './pages/buyers/CreatePurchaseRequest';
+import "./index.css"
 
-function ProtectedRoute({ userType }) {
-  const { user } = useContext(AuthContext);
-  if (!user) return <Navigate to="/login" />;
-  if (userType && user.userType !== userType) return <Navigate to="/login" />;
-  return <Outlet />;
-}
 
-function Layout() {
+function App() {
   return (
-    <>
-      <Navbar />
-      <div className="pt-16"> {/* offset for fixed navbar? we can keep simple */}
-        <Outlet />
-      </div>
-    </>
-  );
-}
-
-export default function App() {
-  return (
-    <AuthProvider>
-      <BrowserRouter>
+    <BrowserRouter>
+      <AuthProvider>
         <Routes>
+
           <Route path="/login" element={<Login />} />
-          <Route element={<Layout />}>
-            {/* Buyer routes */}
-            <Route element={<ProtectedRoute userType="buyer" />}>
-              <Route path="/buyer/dashboard" element={<BuyerDashboard />} />
-              <Route path="/buyer/create-pr" element={<CreatePurchaseRequest />} />
-              <Route path="/buyer/quotes/:prId" element={<QuoteComparison />} />
-            </Route>
-            {/* Vendor routes */}
-            <Route element={<ProtectedRoute userType="vendor" />}>
-              <Route path="/vendor/dashboard" element={<VendorDashboard />} />
-              <Route path="/vendor/submit-quote/:prId" element={<SubmitQuote />} />
-            </Route>
-            {/* Chat accessible by both roles (protected) */}
-            <Route element={<ProtectedRoute />}>
-              <Route path="/chat/:quoteId" element={<Chat />} />
-            </Route>
-            <Route path="*" element={<Navigate to="/login" />} />
+
+
+          <Route path="/" element={<Navigate to="/login" replace />} />
+
+          {/* ----- BUYER ROUTES ----- */}
+          <Route
+            path="/buyer"
+            element={
+              <ProtectedRoute allowedRole="buyer">
+                <DashboardLayout />
+              </ProtectedRoute>
+            }
+          >
+
+            <Route path="dashboard" element={<BuyerDashboard />} />
+            <Route path="requests" element={<BuyerRequests />} />
+            <Route path="requests/new" element={<CreatePurchaseRequest />} />
           </Route>
+
+
+          <Route
+            path="/vendor"
+            element={
+              <ProtectedRoute allowedRole="vendor">
+                <DashboardLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route path="dashboard" element={<VendorDashboard />} />
+          </Route>
+
         </Routes>
-      </BrowserRouter>
-    </AuthProvider>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
+
+export default App;

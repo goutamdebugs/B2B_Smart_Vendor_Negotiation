@@ -11,8 +11,6 @@ export class BuyerRepo extends BaseRepo<Buyer> {
   }
 
   async findByIdWithCompany(id: number): Promise<Buyer | null> {
-    return this.model.findByPk(id, {
-      include: ['company']
-    });
+    return this.model.findByPk(id);
   }
 }

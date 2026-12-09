@@ -18,4 +18,6 @@ export class BuyerResponseDto {
 
   @AutoMap(() => Date)
   createdAt!: Date;
+
+  
 }

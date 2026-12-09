@@ -11,10 +11,15 @@ export class VendorRepo extends BaseRepo<Vendor> {
   }
 
   async findByIdWithCategories(id: number): Promise<Vendor | null> {
-    return this.model.findByPk(id, {
+  
+    const data = this.model.findByPk(id, {
       include: ['categories']
     });
+    
+    return data
+    
   }
+
 
   async findVendorsByCategoryIds(categoryIds: number[]): Promise<Vendor[]> {
     return this.model.findAll({
